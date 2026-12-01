@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 1042: Polynomial Lemniscate Components (parts.i, chebyshev_segment, connected_le_quarter)"
+  description: >-
+    Lean 4 formalization of three solved results on Erdős Problem 1042 (Erdős-Herzog-Piranian 1958;
+    Ghosh-Ramachandran 2024, arXiv:2312.13673): the Chebyshev segment F = [-2, 2] has transfinite diameter 1
+    and yields n connected components of {|Q_n(z)| < 1} for every n >= 1 (proving erdos_1042.parts.i and
+    erdos_1042.variants.chebyshev_segment), and if a closed connected F has positive transfinite diameter <= 1/4
+    then {|f(z)| < 1} is connected (proving erdos_1042.variants.connected_le_quarter).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30C15", "31A15"]
+
+sources:
+  - title: "Number of components of polynomial lemniscates: a problem of Erd\u0151s, Herzog, and Piranian"
+    authors:
+      - "Subhroshekhar Ghosh"
+      - "Koushik Ramachandran"
+    id: "https://arxiv.org/abs/2312.13673"
+    type: "paper"
+    location: "Example 2.7 and Theorem 2.1(c), J. Math. Anal. Appl. (2024)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Formalizes Example 2.7 (parts.i and chebyshev_segment) and Theorem 2.1(c) (connected_le_quarter)."
+  - title: "Metric properties of polynomials"
+    authors:
+      - "Paul Erd\u0151s"
+      - "Fritz Herzog"
+      - "George Piranian"
+    id: "https://www.renyi.hu/~p_erdos/1958-05.pdf"
+    type: "paper"
+    location: "J. Analyse Math. (1958), p. 139, Problem 6"
+    relationship: "background"
+    note: "Original source of Erd\u0151s Problem 1042."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Formalizes Erdos1042.erdos_1042.parts.i, chebyshev_segment, and connected_le_quarter from FormalConjectures/ErdosProblems/1042.lean."
+
+status:
+  scope: "Proves parts.i, variants.chebyshev_segment, and variants.connected_le_quarter without sorry or nonstandard axioms. variants.universal and parts.ii are outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definitions audited byte-for-byte against FormalConjectures/ErdosProblems/1042.lean and 1047.lean."
+
+alignment:
+  namespace: "Erdos1042"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/1042.lean::Erdos1042.erdos_1042.parts.i"
+      lean: "Erdos1042.erdos_1042.parts.i"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+    - source: "FormalConjectures/ErdosProblems/1042.lean::Erdos1042.erdos_1042.variants.chebyshev_segment"
+      lean: "Erdos1042.erdos_1042.variants.chebyshev_segment"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+    - source: "FormalConjectures/ErdosProblems/1042.lean::Erdos1042.erdos_1042.variants.connected_le_quarter"
+      lean: "Erdos1042.erdos_1042.variants.connected_le_quarter"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+
+acknowledgements: "Lean 4, Mathlib, Ghosh and Ramachandran, and the Google DeepMind Formal Conjectures repository."

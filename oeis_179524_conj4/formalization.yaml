@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A179524 Weighted Integer Divisibility Conjecture (conjecture4)"
+  description: >-
+    Self-contained Lean 4 proof of Zhi-Wei Sun's weighted divisibility conjecture (conjecture4) on OEIS A179524:
+    for every integer n >= 1, n divides sum_{k=0}^{n-1} (20k+17) a(k), where
+    a(n) = sum_{k=0}^n (-4)^k C(n,k)^2 C(n-k,k)^2. Uses WZ/Gosper polynomial telescoping,
+    leading-coefficient reduction, and an exact p-adic/integral divisibility bridge.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11A07", "11B65", "33F10"]
+
+sources:
+  - title: "Self-contained Lean 4 proof of OeisA179524.conjecture4"
+    type: "original-proof"
+    relationship: "other"
+    note: "WZ/Gosper polynomial telescoping and exact integral divisibility proof in Lean 4; checked OEIS A179524 and arXiv:0911.5665."
+  - title: "Open Conjectures on Congruences"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "https://arxiv.org/abs/0911.5665"
+    type: "paper"
+    relationship: "background"
+    note: "Background reference cited in FormalConjectures/OEIS/179524.lean."
+  - title: "OEIS A179524: a(n) = sum_{k=0}^n (-4)^k * C(n,k)^2 * C(n-k,k)^2"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    id: "https://oeis.org/A179524"
+    type: "web discussion"
+    location: "Comments (Zhi-Wei Sun, Jul 01 2010)"
+    relationship: "other"
+    note: "Original statement of conjecture4 formalized in FormalConjectures/OEIS/179524.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA179524.conjecture4 from FormalConjectures/OEIS/179524.lean."
+
+status:
+  scope: "Proves OeisA179524.conjecture4 completely without sorry or nonstandard axioms. Conjectures 1, 2, 3, and 5 are outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definition of a(n) audited byte-for-byte against FormalConjectures/OEIS/179524.lean."
+
+alignment:
+  namespace: "OeisA179524"
+  statements:
+    - source: "FormalConjectures/OEIS/179524.lean::OeisA179524.conjecture4"
+      lean: "OeisA179524.conjecture4"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+
+acknowledgements: "Lean 4, Mathlib, Zhi-Wei Sun, and the Google DeepMind Formal Conjectures repository."

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A079727 Peter Bala Modulo p^4 Supercongruence (conjecture3)"
+  description: >-
+    Self-contained Lean 4 proof of Peter Bala's 2024 modulo p^4 supercongruence (conjecture3) on OEIS A079727:
+    for every prime p = 3, 5, 6 (mod 7) (OEIS A003625), sum_{k=0}^{(p^2-1)/2} C(2k,k)^3 = p^2 (mod p^4).
+    Combines a Clausen-Wronskian modulo p^4 lift, inert-prime supercongruence reduction, and Jacobi-quartic
+    CM endomorphism structure over Q(sqrt(-7)).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65", "11G05"]
+
+sources:
+  - title: "Open Math Agents Lean 4 proof of OEIS A079727 Conjecture 3"
+    contributors:
+      - name: "MuncyIO"
+        role: "contributor"
+    id: "https://github.com/lefttosolve2/open-math-agents"
+    type: "web discussion"
+    location: "OEIS A079727 conjecture3 (Nov 27, 2026)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Prior Lean 4 proof posted Nov 27, 2026 on lefttosolve2/open-math-agents. This package provides an independent self-contained Lean 4 proof via a Clausen-Wronskian modulo p^4 lift and Jacobi-quartic CM endomorphisms over Q(sqrt(-7))."
+  - title: "OEIS A079727: a(n) = sum_{k=0}^n C(2k,k)^3"
+    contributors:
+      - name: "Peter Bala"
+        role: "problem-proposer"
+    id: "https://oeis.org/A079727"
+    type: "web discussion"
+    location: "Comments (Peter Bala, 2024)"
+    relationship: "other"
+    note: "States Conjecture 3 formalized as OeisA79727.conjecture3 in FormalConjectures/OEIS/79727.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA79727.conjecture3 from FormalConjectures/OEIS/79727.lean."
+
+status:
+  scope: "Proves OeisA79727.conjecture3 completely without sorry or nonstandard axioms. Conjectures 1, 2, and 4 are outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definitions of OeisA3625.A and OeisA79727.a audited byte-for-byte against FormalConjectures/OEIS/3625.lean and 79727.lean."
+
+alignment:
+  namespace: "OeisA79727"
+  statements:
+    - source: "FormalConjectures/OEIS/79727.lean::OeisA79727.conjecture3"
+      lean: "OeisA79727.conjecture3"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+
+acknowledgements: "Lean 4, Mathlib, Peter Bala, and the Google DeepMind Formal Conjectures repository."

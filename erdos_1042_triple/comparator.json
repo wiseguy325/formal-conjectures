@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1042.erdos_1042.parts.i",
+    "Erdos1042.erdos_1042.variants.chebyshev_segment",
+    "Erdos1042.erdos_1042.variants.connected_le_quarter"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

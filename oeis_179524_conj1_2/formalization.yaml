@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A179524 Split-Prime Modulo p^2 Supercongruences (conjecture1 & conjecture2)"
+  description: >-
+    Self-contained Lean 4 proof of both split-prime modulo p^2 supercongruences (conjecture1 and conjecture2)
+    on OEIS A179524 for a(n) = sum_{k=0}^n (-4)^k C(n,k)^2 C(n-k,k)^2, covering p = 1, 9 (mod 20)
+    (p = x^2 + 5y^2) and p = 3, 7 (mod 20) (2p = x^2 + 5y^2). Combines truncated 3F2(-1/4) reduction,
+    Clausen square lift, CM elliptic curve arithmetic with degree-5 endomorphism, and formal-group expansion.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65", "11G05"]
+
+sources:
+  - title: "Congruences concerning Legendre polynomials II"
+    authors:
+      - "Zhi-Hong Sun"
+    id: "https://arxiv.org/abs/1012.3898"
+    type: "paper"
+    location: "J. Number Theory 133 (2013), 1950-1976"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Studies Legendre/3F2 supercongruences modulo p^2; this package proves both split-prime cases of OeisA179524 directly in Lean 4 via CM elliptic-curve isogenies and formal-group lifting."
+  - title: "Open Conjectures on Congruences"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "https://arxiv.org/abs/0911.5665"
+    type: "paper"
+    relationship: "background"
+    note: "Background reference cited in FormalConjectures/OEIS/179524.lean."
+  - title: "OEIS A179524: a(n) = sum_{k=0}^n (-4)^k * C(n,k)^2 * C(n-k,k)^2"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    id: "https://oeis.org/A179524"
+    type: "web discussion"
+    location: "Comments (Zhi-Wei Sun, Jul 01 2010)"
+    relationship: "other"
+    note: "States conjecture1 and conjecture2 formalized in FormalConjectures/OEIS/179524.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA179524.conjecture1 and OeisA179524.conjecture2 from FormalConjectures/OEIS/179524.lean."
+
+status:
+  scope: "Proves OeisA179524.conjecture1 and OeisA179524.conjecture2 completely without sorry or nonstandard axioms. Conjectures 3, 4, and 5 are outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definition of a(n) audited byte-for-byte against FormalConjectures/OEIS/179524.lean."
+
+alignment:
+  namespace: "OeisA179524"
+  statements:
+    - source: "FormalConjectures/OEIS/179524.lean::OeisA179524.conjecture1"
+      lean: "OeisA179524.conjecture1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+    - source: "FormalConjectures/OEIS/179524.lean::OeisA179524.conjecture2"
+      lean: "OeisA179524.conjecture2"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+
+acknowledgements: "Lean 4, Mathlib, Zhi-Wei Sun, Zhi-Hong Sun, and the Google DeepMind Formal Conjectures repository."

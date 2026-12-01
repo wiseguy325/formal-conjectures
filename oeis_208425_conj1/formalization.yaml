@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A208425 p-adic Integrality Supercongruence (conjecture_1)"
+  description: >-
+    Self-contained Lean 4 proof of Zhi-Wei Sun's Conjecture (i) (conjecture_1) on OEIS A208425:
+    for every prime p > 3 and positive integer n, (a(pn) - a(n)) / (pn)^3 is a p-adic integer,
+    where a(n) = sum_{k=0}^n C(n,k) C(n-k,k) C(n+k,k). Proves a gamma-expansion identity in Z[omega]
+    and a self-contained Kazandzidis-Jacobsthal binomial supercongruence modulo p^(3m+3).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65"]
+
+sources:
+  - title: "Supercongruences for central trinomial coefficients"
+    authors:
+      - "Hao Pan"
+      - "Zhi-Wei Sun"
+    id: "https://arxiv.org/abs/2012.05121"
+    type: "paper"
+    location: "Theorem 1.2 (Dec 2020 / Frontiers in Combinatorics and Number Theory, 2026)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves p-adic integrality of (a(pn) - a(n)) / (pn)^3 for primes p > 3. This package provides an independent self-contained Lean 4 proof via Vandermonde gamma-expansion in Z[omega] and a Kazandzidis-Jacobsthal modulo p^(3m+3) supercongruence."
+  - title: "OEIS A208425: Expansion of sum_{n>=0} ((3n)!/n!^3) * x^(2n)/(1-x)^(3n+1)"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    id: "https://oeis.org/A208425"
+    type: "web discussion"
+    location: "Comments (Zhi-Wei Sun, Nov 12 2016)"
+    relationship: "other"
+    note: "States Conjecture (i), formalized as OeisA208425.conjecture_1 in FormalConjectures/OEIS/208425.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA208425.conjecture_1 from FormalConjectures/OEIS/208425.lean."
+
+status:
+  scope: "Proves OeisA208425.conjecture_1 completely without sorry or nonstandard axioms. Conjectures 2 and 3 are outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definition of a(n) audited byte-for-byte against FormalConjectures/OEIS/208425.lean."
+
+alignment:
+  namespace: "OeisA208425"
+  statements:
+    - source: "FormalConjectures/OEIS/208425.lean::OeisA208425.conjecture_1"
+      lean: "OeisA208425.conjecture_1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+
+acknowledgements: "Lean 4, Mathlib, Zhi-Wei Sun, and the Google DeepMind Formal Conjectures repository."

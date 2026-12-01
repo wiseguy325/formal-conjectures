@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dean's Conjecture for k = 3 (Chen-Saito Theorem)"
+  description: >-
+    Lean 4 formalization of the Chen-Saito theorem (1994): every finite simple graph with minimum
+    degree at least 3 contains a cycle whose length is divisible by 3 (dean_conjecture.variants.three
+    in FormalConjectures/Arxiv/2605.02731/DeanCycles.lean). Reduces to 2-connected end-blocks and proves
+    a weighted ZMod 3 zero-sum cycle strengthening via ear decompositions and 3-connected case analysis.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C40"]
+
+sources:
+  - title: "Graphs with a cycle of length divisible by three"
+    authors:
+      - "Guantao Chen"
+      - "Akira Saito"
+    id: "https://doi.org/10.1006/jctb.1994.1019"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 60 (1994), 277-292"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the main theorem (k = 3 case of Dean's conjecture) via a self-contained weighted ZMod 3 cycle theorem in Lean 4."
+  - title: "Existence of cycles of length divisible by 3 or 4"
+    authors:
+      - "Ilkyoo Choi"
+      - "Hojin Chu"
+      - "Ringi Kim"
+      - "Boram Park"
+    id: "https://arxiv.org/abs/2605.02731"
+    type: "paper"
+    location: "Conjecture 1.1"
+    relationship: "background"
+    note: "Reference cited in FormalConjectures/Arxiv/2605.02731/DeanCycles.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Formalizes Arxiv.\u00ab2605.02731\u00bb.dean_conjecture.variants.three from FormalConjectures/Arxiv/2605.02731/DeanCycles.lean."
+
+status:
+  scope: "Proves dean_conjecture.variants.three completely without sorry or nonstandard axioms. Other k cases are outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement audited byte-for-byte against FormalConjectures/Arxiv/2605.02731/DeanCycles.lean."
+
+alignment:
+  namespace: "Arxiv.\u00ab2605.02731\u00bb"
+  statements:
+    - source: "FormalConjectures/Arxiv/2605.02731/DeanCycles.lean::Arxiv.\u00ab2605.02731\u00bb.dean_conjecture.variants.three"
+      lean: "Arxiv.\u00ab2605.02731\u00bb.dean_conjecture.variants.three"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement."
+
+acknowledgements: "Lean 4, Mathlib, Guantao Chen, Akira Saito, and the Google DeepMind Formal Conjectures repository."
