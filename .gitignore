@@ -1,0 +1,6 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+.build_verify/
+pr_update_templates/

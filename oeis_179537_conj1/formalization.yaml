@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A179537 Split-Prime Modulo p^2 Supercongruence"
+  description: >-
+    Lean 4 formal proof of Zhi-Wei Sun's split-prime modulo p^2 supercongruence
+    (conjecture1) for a(n) = sum_{k=0}^n C(n,k)^2 C(n-k,k)^2 (-16)^k:
+    for every prime p != 7 with (p/7) = 1 and p = x^2 + 7y^2,
+    sum_{k=0}^{p-1} (-1)^k a(k) = 4x^2 - 2p (mod p^2).
+    Combines combinatorial reduction to sum_{j=0}^{(p-1)/2} C(2j,j)^3 (mod p^2),
+    Clausen-Legendre evaluation at 3*sqrt(-7), and CM formal-group / 2-torsion
+    involution methods on the quartic curve Y^2 = 1 - 6*sqrt(-7)*X^2 + X^4 over Q(sqrt(-7)).
+    Prior work: Zhi-Hong Sun (arXiv:1012.3898) proved the split-prime supercongruence
+    sum_{k=0}^{(p-1)/2} C(2k,k)^3 = 4x^2 - 2p (mod p^2) for p = x^2 + 7y^2; this package
+    reduces OeisA179537.conjecture1 to that sum and provides a self-contained Lean 4 proof
+    (the theorem is not claimed to be new).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65", "11G15"]
+
+sources:
+  - title: "Congruences concerning Legendre polynomials II"
+    authors:
+      - "Zhi-Hong Sun"
+    id: "https://arxiv.org/abs/1012.3898"
+    type: "article"
+    location: "J. Number Theory 133 (2013), 1950-1976"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves the split-prime supercongruence sum_{k=0}^{(p-1)/2} C(2k,k)^3 = 4x^2 - 2p (mod p^2) for primes p = x^2 + 7y^2 (p != 7). This formalization reduces OeisA179537.conjecture1 to that sum and proves it in Lean 4 via Clausen-Legendre evaluation at 3*sqrt(-7) and a CM formal-group / 2-torsion involution argument over Q(sqrt(-7))."
+  - title: "Supercongruences and Complex Multiplication"
+    authors:
+      - "J. Kibelbek"
+      - "L. Long"
+      - "K. Moss"
+      - "B. Sheller"
+      - "H. Yuan"
+    id: "https://arxiv.org/abs/1210.4489"
+    type: "article"
+    location: "J. Number Theory 164 (2016), 166-178"
+    relationship: "background"
+    note: "Related complex-multiplication supercongruence study for truncated hypergeometric series."
+  - title: "Open Conjectures on Congruences"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "https://arxiv.org/abs/0911.5665"
+    type: "article"
+    relationship: "background"
+    note: "Reference cited in FormalConjectures/OEIS/179537.lean."
+  - title: "OEIS A179537: a(n) = sum_{k=0}^n C(n,k)^2 C(n-k,k)^2 (-16)^k"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    id: "https://oeis.org/A179537"
+    type: "web post"
+    location: "Comments (Zhi-Wei Sun, Jul 17 2010)"
+    relationship: "other"
+    note: "States conjecture1 (sum_{k=0}^{p-1} (-1)^k a(k) = 4x^2 - 2p mod p^2 for split primes p = x^2 + 7y^2 != 7), formalized in FormalConjectures/OEIS/179537.lean."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves OeisA179537.conjecture1 completely without sorry or nonstandard axioms.
+    Conjectures 2, 3, and 4 are outside scope of this package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Verified locally with Lean 4.33.1-google and a matching Mathlib; axioms used: propext, Classical.choice, Quot.sound. The lean-toolchain and lakefile pin v4.35.0-rc2; the package has not yet been built against v4.35.0-rc2."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited against FormalConjectures/OEIS/179537.lean (exact match); clean rebuild verified with the Lean 4.33.1-google kernel (not yet tested on v4.35.0-rc2)."
+
+alignment:
+  namespace: "OeisA179537"
+  statements:
+    - source: "FormalConjectures/OEIS/179537.lean::OeisA179537.conjecture1"
+      lean: "OeisA179537.conjecture1"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, Zhi-Wei Sun, Zhi-Hong Sun, and the Google DeepMind Formal Conjectures repository."

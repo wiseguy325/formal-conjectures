@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A179524 Inert-Prime Modulo p^2 Supercongruence"
+  description: >-
+    Lean 4 formal proof of Zhi-Wei Sun's modulo p^2 supercongruence (conjecture3) for
+    a(n) = sum_{k=0}^n (-4)^k C(n,k)^2 C(n-k,k)^2:
+    sum_{k=0}^{p-1} a(k) = 0 (mod p^2) for every prime p = 11, 13, 17, 19 (mod 20).
+    Combines an exact Chu-Vandermonde + Pochhammer reduction modulo p^2 to the truncated
+    sum of C(2m,m)^2 C(4m,2m) / (-1024)^m, an algebraic Clausen / Euler-Clausen
+    differential square lift directly in (Z/p^2 Z)[X], and a degree-5 CM endomorphism
+    Cartier-operator vanishing argument over F_p[sqrt(5)]. Prior work: Zhi-Hong Sun
+    (arXiv:1012.3898) settles conjectures of Zhi-Wei Sun on sums of
+    C(2k,k)^2 C(4k,2k) / m^k modulo p^2; this package reduces conjecture3 to that sum at
+    m = -1024 and provides a self-contained Lean 4 proof (the theorem is not claimed to
+    be new).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65", "33C20"]
+
+sources:
+  - title: "Congruences concerning Legendre polynomials II"
+    authors:
+      - "Zhi-Hong Sun"
+    id: "https://arxiv.org/abs/1012.3898"
+    type: "article"
+    location: "J. Number Theory 133 (2013), 1950-1976"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Settles conjectures of Zhi-Wei Sun on sums of C(2k,k)^2 C(4k,2k) / m^k modulo p^2. This formalization reduces OeisA179524.conjecture3 to that sum at m = -1024 and gives a self-contained Lean 4 proof via an Euler-Clausen differential square lift in (Z/p^2 Z)[X] and a degree-5 CM endomorphism Cartier-operator argument over F_p[sqrt(5)]."
+  - title: "Open Conjectures on Congruences"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "https://arxiv.org/abs/0911.5665"
+    type: "article"
+    relationship: "background"
+    note: "Reference cited in FormalConjectures/OEIS/179524.lean."
+  - title: "OEIS A179524: a(n) = sum_{k=0}^n (-4)^k * C(n,k)^2 * C(n-k,k)^2"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    id: "https://oeis.org/A179524"
+    type: "web post"
+    location: "Comments (Zhi-Wei Sun, Jul 01 2010)"
+    relationship: "other"
+    note: "States conjecture3 (sum_{k=0}^{p-1} a(k) = 0 mod p^2 for primes p = 11, 13, 17, 19 mod 20), formalized in FormalConjectures/OEIS/179524.lean."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves OeisA179524.conjecture3 completely without sorry or nonstandard axioms.
+    Conjectures 1, 2, 4, and 5 of FormalConjectures/OEIS/179524.lean are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Verified locally with Lean 4.33.1-google and a matching Mathlib; axioms used: propext, Classical.choice, Quot.sound. The lean-toolchain and lakefile pin v4.35.0-rc2; the package has not yet been built against v4.35.0-rc2."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited against FormalConjectures/OEIS/179524.lean (exact match); clean rebuild from source verified with the Lean 4.33.1-google kernel (not yet tested on v4.35.0-rc2)."
+
+alignment:
+  namespace: "OeisA179524"
+  statements:
+    - source: "FormalConjectures/OEIS/179524.lean::OeisA179524.conjecture3"
+      lean: "OeisA179524.conjecture3"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, Zhi-Wei Sun, Zhi-Hong Sun, and the Google DeepMind Formal Conjectures repository."

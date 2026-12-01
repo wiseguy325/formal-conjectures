@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: OEIS A179537 Divisibility Conjecture
+  description: 'Lean 4 formal proof of Zhi-Wei Sun''s divisibility conjecture (conjecture3) for a(n) =
+    sum_{k=0}^n C(n,k)^2 C(n-k,k)^2 (-16)^k: for every integer n >= 1, n divides sum_{k=0}^{n-1} (42k
+    + 37)(-1)^k a(k). Combines the split 42k + 37 = 21(2k + 1 - 2j) + 2(21j + 8), double Chu-Vandermonde
+    telescoping for the first sum, summation by parts with the exact WZ difference (21j + 8) C(2j,j)^3
+    = H(j + 1) - H(j), and an exact closed-form telescoping identity for (2j - 1) T2(n, j - 1) + 8j T2(n,
+    j).'
+  authors:
+  - Chris Wiseman
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chris Wiseman
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A07
+  - 11B65
+sources:
+- title: Lean 4 proof of Zhi-Wei Sun's divisibility conjecture for OEIS A179537 (conjecture3)
+  type: original-proof
+  relationship: other
+  note: 'Complete elementary formal proof of OeisA179537.conjecture3 for all integers n >= 1 using an
+    exact WZ telescoping difference related to (21k +/- 8) C(2k,k)^3 identities. Literature search (2026-11-30):
+    checked OEIS A179537 comments/references, arXiv math.NT (including Zhi-Wei Sun arXiv:0911.5665 and
+    related WZ/Guo/Liu supercongruence papers), zbMATH/MathSciNet, Google Scholar, ProofHive, google-deepmind/formal-conjectures
+    PRs, and Palomar Registry; no prior published proof or formalization of conjecture3 was located.'
+- title: Open Conjectures on Congruences
+  authors:
+  - Zhi-Wei Sun
+  id: https://arxiv.org/abs/0911.5665
+  type: article
+  relationship: background
+  note: Source of the OEIS A179537 divisibility conjecture formalized in FormalConjectures/OEIS/179537.lean.
+- title: 'OEIS A179537: a(n) = sum_{k=0}^n C(n,k)^2 C(n-k,k)^2 (-16)^k'
+  contributors:
+  - name: Zhi-Wei Sun
+    role: problem-proposer
+  id: https://oeis.org/A179537
+  type: web post
+  location: Comments (Zhi-Wei Sun, Jul 17 2010)
+  relationship: background
+  note: States conjecture3 (n divides sum_{k=0}^{n-1} (42k+37)(-1)^k a(k) for all n >= 1), formalized
+    in FormalConjectures/OEIS/179537.lean.
+related_formalizations: []
+status:
+  scope: Proves OeisA179537.conjecture3 completely without sorry or nonstandard axioms. Conjectures 1,
+    2, and 4 are outside scope of this package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini"]
+    framework: Lean 4 + Mathlib
+    tool_setup: Lean 4 formalization verified by the Lean kernel.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local machine
+    prompting_notes: n/a
+  spend_usd: not tracked
+  notes: 'Verified locally with Lean 4.33.1-google and built cleanly on GitHub Actions CI with Lean v4.35.0-rc2;
+    axioms used: propext, Classical.choice, Quot.sound.'
+fidelity:
+  divergences: none known
+review:
+  status: self-assessed
+  reviewers:
+  - Chris Wiseman
+  notes: Statement and definitions audited against FormalConjectures/OEIS/179537.lean (exact match); clean
+    rebuild verified on Lean 4.33.1-google and Lean v4.35.0-rc2 CI.
+alignment:
+  namespace: OeisA179537
+  statements:
+  - source: FormalConjectures/OEIS/179537.lean::OeisA179537.conjecture3
+    lean: OeisA179537.conjecture3
+    module: Solution
+    status: proved
+    note: Exact match to the upstream formal-conjectures statement.
+acknowledgements: Lean 4, Mathlib, Zhi-Wei Sun, and the Google DeepMind Formal Conjectures repository.
