@@ -221,15 +221,13 @@ private lemma abs_Fd1_pos_le (r : ℕ) (hr : 1 ≤ r) :
     calc
       ∏ i ∈ Finset.range r, (((K - r : ℕ) : ℚ) + (i : ℚ) + 1 / 2)
           ≤ ∏ _i ∈ Finset.range r, (K : ℚ) := by
-            refine Finset.prod_le_prod ?_ ?_
-            · intro i _; positivity
-            · intro i hi
-              have hir : i < r := Finset.mem_range.mp hi
-              have hle : ((K - r : ℕ) : ℚ) + (i : ℚ) + 1 ≤ (K : ℚ) := by
-                rw [Nat.cast_sub (by omega)]
-                have : (i : ℚ) + 1 ≤ (r : ℚ) := by exact_mod_cast (show i + 1 ≤ r by omega)
-                linarith
+            gcongr with i hi
+            have hir : i < r := Finset.mem_range.mp hi
+            have hle : ((K - r : ℕ) : ℚ) + (i : ℚ) + 1 ≤ (K : ℚ) := by
+              rw [Nat.cast_sub (by omega)]
+              have : (i : ℚ) + 1 ≤ (r : ℚ) := by exact_mod_cast (show i + 1 ≤ r by omega)
               linarith
+            linarith
       _ = (K : ℚ) ^ r := by simp
   have hratio2 : (K : ℚ) ^ (2 * r + 1) ≤ pochHalfNat (2 * r + 1 + K) / pochHalfNat K := by
     have hadd := pochHalfNat_add K (2 * r + 1)
@@ -238,9 +236,8 @@ private lemma abs_Fd1_pos_le (r : ℕ) (hr : 1 ≤ r) :
     calc
       (K : ℚ) ^ (2 * r + 1) = ∏ _i ∈ Finset.range (2 * r + 1), (K : ℚ) := by simp
       _ ≤ ∏ i ∈ Finset.range (2 * r + 1), ((K : ℚ) + (i : ℚ) + 1 / 2) := by
-            refine Finset.prod_le_prod ?_ ?_
-            · intro i _; positivity
-            · intro i _; linarith [Nat.cast_nonneg (α := ℚ) i]
+            gcongr with i _
+            linarith [Nat.cast_nonneg (α := ℚ) i]
   have hpoch_bound :
       (pochHalfNat K) ^ 2 / (pochHalfNat (K - r) * pochHalfNat (2 * r + 1 + K)) ≤
         1 / (K : ℚ) ^ 2 := by
@@ -611,9 +608,8 @@ private lemma abs_VTerm_sub_neg_eight_M (j : ℕ) (hj : 1 ≤ j) :
     calc
       (k : ℚ) ^ (2 * j + 2) = ∏ _i ∈ Finset.range (2 * j + 2), (k : ℚ) := by simp
       _ ≤ ∏ i ∈ Finset.range (2 * j + 2), ((k : ℚ) + ((i : ℚ) + 1 / 2)) := by
-            refine Finset.prod_le_prod ?_ ?_
-            · intro i _; positivity
-            · intro i _; linarith [Nat.cast_nonneg (α := ℚ) i]
+            gcongr with i _
+            linarith [Nat.cast_nonneg (α := ℚ) i]
   have hD_pos : 0 < DPoly.eval (k : ℚ) := lt_of_lt_of_le (by positivity) hD_lb
   rw [hV_eq, ← hpref_lead]
   have hsub : pref * (PPoly.eval (k : ℚ) / DPoly.eval (k : ℚ)) - pref * leadC =
