@@ -15,6 +15,7 @@ jobs:
         pkg:
           - arxiv_2605_02731_dean_k3
           - erdos_1042_triple
+          - green_21_le16
           - oeis_179524_conj1_2
           - oeis_179524_conj3
           - oeis_179524_conj4

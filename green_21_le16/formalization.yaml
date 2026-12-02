@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ben Green Open Problem 21: Universal 16-Colouring Bound for 3-Variable Rado Equations"
+  description: >-
+    Self-contained Lean 4 proof establishing that every 3-variable homogeneous linear equation
+    a_1 x_1 + a_2 x_2 + a_3 x_3 = 0 failing Rado's condition admits an explicit 16-colouring
+    of the positive integers with no monochromatic solution (minColours a <= 16), improving
+    the 2006 bound of 24 by Fox and Kleitman by one-third and directly proving
+    Green21.green_21.variants.fox_kleitman.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B75"]
+
+sources:
+  - title: "Self-contained Lean 4 proof of Green21.exists_sixteen_colouring and minColours_le_sixteen"
+    type: "original-proof"
+    relationship: "other"
+    note: "Combines 3-fold p-adic valuation/residue colourings, two exact rational Farkas inequalities, and a unified 2-case Archimedean colouring."
+  - title: "On Rado's boundedness conjecture"
+    authors:
+      - "Jacob Fox"
+      - "Daniel Kleitman"
+    type: "paper"
+    relationship: "background"
+    note: "J. Combin. Theory Ser. A 113 (2006), no. 1, 84-100; proved c(a_1, a_2, a_3) <= 24."
+  - title: "100 open problems (Problem 21)"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.21"
+    type: "paper"
+    relationship: "background"
+    note: "Problem 21 in Ben Green's 2024 list of open problems."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves Green21.green_21.variants.fox_kleitman and sharper bound minColours a <= 16 from FormalConjectures/GreensOpenProblems/21.lean."
+
+status:
+  scope: "Proves exists_sixteen_colouring, minColours_le_sixteen, and green_21.variants.fox_kleitman completely without sorry or nonstandard axioms. The exact sharp constant and k >= 4 remain open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Definitions RadoCondition and minColours audited byte-for-byte against FormalConjectures/GreensOpenProblems/21.lean."
+
+alignment:
+  namespace: "Green21"
+  statements:
+    - source: "FormalConjectures/GreensOpenProblems/21.lean::Green21.green_21.variants.fox_kleitman"
+      lean: "Green21.green_21.variants.fox_kleitman"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to upstream statement, deduced from minColours_le_sixteen."
+
+acknowledgements: "Lean 4, Mathlib, Richard Rado, Jacob Fox, Daniel Kleitman, Ben Green, and the Google DeepMind Formal Conjectures repository."

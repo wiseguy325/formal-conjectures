@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green21.exists_sixteen_colouring",
+    "Green21.minColours_le_sixteen",
+    "Green21.green_21.variants.fox_kleitman"
+  ],
+  "definition_names": [
+    "Green21.RadoCondition",
+    "Green21.minColours"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
