@@ -63,6 +63,13 @@ noncomputable def minColours {k : ℕ} (a : Fin k → ℤ) : ℕ :=
   sInf {r | ∃ col : ℕ → Fin r, ∀ x : Fin k → ℕ, (∀ i, 0 < x i) →
     (∀ i j, col (x i) = col (x j)) → ∑ i, a i * x i ≠ 0}
 
+
+/-! ### Section 1: Explicit Colouring Witness Predicates, Invariance & Normalization -/
+
+private def HasColouring {k : ℕ} (a : Fin k → ℤ) (r : ℕ) : Prop :=
+  ∃ col : ℕ → Fin r, ∀ x : Fin k → ℕ, (∀ i, 0 < x i) →
+    (∀ i j, col (x i) = col (x j)) → ∑ i, a i * x i ≠ 0
+
 private lemma HasColouring.mono {k r₁ r₂ : ℕ} {a : Fin k → ℤ}
     (h : HasColouring a r₁) (hle : r₁ ≤ r₂) : HasColouring a r₂ := by
   obtain ⟨col, hcol⟩ := h
@@ -3149,6 +3156,17 @@ theorem minColours_le_twelve (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
   Nat.sInf_le (exists_twelve_colouring a ha)
 
 /--
+The answer was shown to be affirmative for $k = 3$ by Fox and Kleitman [FoKl06], who showed that
+$c(a_1, a_2, a_3) \leq 24$.
+-/
+theorem green_21.variants.fox_kleitman (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
+    minColours a ≤ 24 :=
+  (minColours_le_twelve a ha).trans (by decide)
+
+
+
+
+/--
 The largest $d \leq r$ such that $\sum_{i \in I} a_i \equiv 0 \pmod{2^d}$ for some non-empty
 subset $I \subseteq [k]$, where $a_1, \dots, a_k \in \mathbb{Z}/2^r\mathbb{Z}$.
 
@@ -3157,6 +3175,7 @@ canonical representative `ZMod.val`; this is unambiguous because $d$ is capped a
 -/
 noncomputable def maxDepth {k r : ℕ} (a : Fin k → ZMod (2 ^ r)) : ℕ :=
   sSup {d | d ≤ r ∧ ∃ I : Finset (Fin k), I.Nonempty ∧ 2 ^ d ∣ (∑ i ∈ I, a i).val}
+
 
 /--
 Not satisfying `RadoCondition` is Green's phrasing "if $\sum_{i \in I} a_i = 0$ then
