@@ -173,11 +173,12 @@ private lemma fin_diff_poly_zero :
           intro d _
           simp [Polynomial.mul_comp, Polynomial.C_comp, Polynomial.pow_comp]
         change (P - P.comp (Polynomial.X + 1)).coeff n = 0
-        conv_lhs =>
-          arg 1
-          rw [hcomp]
-          arg 1
-          rw [hsum]
+        have hrew :
+            P - P.comp (Polynomial.X + 1) =
+            (∑ d ∈ Finset.range (j + 2), Polynomial.C (P.coeff d) * Polynomial.X ^ d) -
+            (∑ d ∈ Finset.range (j + 2), Polynomial.C (P.coeff d) * (Polynomial.X + 1) ^ d) :=
+          congrArg₂ (· - ·) hsum hcomp
+        rw [hrew]
         rw [← Finset.sum_sub_distrib, Polynomial.finsetSum_coeff]
         apply Finset.sum_eq_zero
         intro d hd
