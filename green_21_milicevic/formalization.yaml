@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Milicevic's 2-Adic Variant of Rado's Boundedness Conjecture (k = 3)"
+  description: >-
+    Self-contained Lean 4 disproof of Luka Milicevic's 2-adic variant of Rado's boundedness
+    conjecture (Baber, Ellis, Johnson et al., arXiv:2310.18163, Conjecture 11.1; formalized as
+    Green21.green_21.variants.milicevic) already at k = 3. Constructs a = (1, 2^m - 1, 2^m) over
+    Z/2^(2m+1)Z with maxDepth a = m + 1 and proves via Van der Waerden's theorem, multi-colour
+    Deuber (2K, 2K)-set Ramsey theory, and pigeonhole syndeticity that every K-colouring admits a
+    pairwise-distinct monochromatic solution with no entry and no difference x_2 - x_0 divisible
+    by 2^(r - maxDepth a) = 2^m.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B75"]
+
+sources:
+  - title: "Self-contained Lean 4 disproof of Green21.green_21.variants.milicevic"
+    type: "original-proof"
+    relationship: "other"
+    note: "Proves Van der Waerden's theorem and multi-colour Deuber (d, p)-set Ramsey theory from first principles, then embeds a (2K, 2K)-set into Z/2^(2m+1)Z."
+  - title: "A collection of open problems in celebration of Imre Leader's 60th birthday"
+    authors:
+      - "Rahil Baber"
+      - "David Ellis"
+      - "Robert Johnson"
+      - "Luka Milicevic"
+    id: "https://arxiv.org/abs/2310.18163"
+    type: "paper"
+    relationship: "background"
+    note: "Conjecture 11.1 (Luka Milicevic): 2-adic variant of Rado's boundedness conjecture."
+  - title: "100 open problems (Problem 21)"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.21"
+    type: "paper"
+    relationship: "background"
+    note: "Problem 21 in Ben Green's 2024 list of open problems."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Disproves the exact statement FormalConjectures/GreensOpenProblems/21.lean::Green21.green_21.variants.milicevic."
+
+status:
+  scope: "Proves Green21.milicevic_k3_strong_counterexample and Green21.green_21.variants.milicevic completely without sorry or nonstandard axioms."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Definition maxDepth and theorem green_21.variants.milicevic audited byte-for-byte against FormalConjectures/GreensOpenProblems/21.lean."
+
+alignment:
+  namespace: "Green21"
+  statements:
+    - source: "FormalConjectures/GreensOpenProblems/21.lean::Green21.green_21.variants.milicevic"
+      lean: "Green21.green_21.variants.milicevic"
+      module: "Challenge"
+      status: "disproved"
+      note: "Exact negation of the upstream statement, proved from milicevic_k3_strong_counterexample."
+
+acknowledgements: "Lean 4, Mathlib, Walter Deuber, Luka Milicevic, Ben Green, and the Google DeepMind Formal Conjectures repository."

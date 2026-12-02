@@ -17,6 +17,7 @@ jobs:
           - erdos_1042_triple
           - green_21_le12
           - green_21_le16
+          - green_21_milicevic
           - oeis_179524_conj1_2
           - oeis_179524_conj3
           - oeis_179524_conj4

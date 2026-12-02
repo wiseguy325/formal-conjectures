@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green21.milicevic_k3_strong_counterexample",
+    "Green21.green_21.variants.milicevic"
+  ],
+  "definition_names": [
+    "Green21.maxDepth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
