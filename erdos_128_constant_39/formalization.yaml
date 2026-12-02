@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional All-n 1/39 Sparse-Halves Bound for Erdos Problem #128"
+  description: >-
+    Unconditional all-finite-n Lean 4 proof that every finite triangle-free graph on n vertices
+    contains an induced subgraph on at least floor(n/2) vertices with at most n^2 / 39 edges
+    (strictly: if every V' with 2 * |V'| + 1 >= n has 39 * e(G[V']) > n^2, then G contains a
+    triangle). Beats Razborov's published 2022 asymptotic 27/1024 bound (arXiv:2104.09406) down
+    to 1/39 = 0.025641... with zero asymptotic o(1) error by combining the exact edge-dense regime
+    (e(G) >= n^2/5) with an 8-slice exact rational 6-vertex homomorphism-flag algebra certificate
+    checked purely in the Lean 4 kernel.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+
+sources:
+  - title: "Unconditional all-n 1/39 sparse-halves theorem for Erdos Problem #128"
+    type: "original-proof"
+    relationship: "other"
+    note: "Exact finite-n 6-vertex homomorphism-flag algebra proof across 8 density slices combined with the exact e(G) >= n^2/5 regime."
+  - title: "More about sparse halves in triangle-free graphs"
+    authors:
+      - "Alexander A. Razborov"
+    id: "https://arxiv.org/abs/2104.09406"
+    type: "paper"
+    relationship: "background"
+    note: "Established the prior published asymptotic bound 27/1024 = 0.026367... for Erdos Problem #128."
+  - title: "Erdos Problem #128"
+    id: "https://www.erdosproblems.com/128"
+    type: "website"
+    relationship: "background"
+    note: "Erdos's $250 sparse-halves conjecture (conjectured constant 1/50)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Matches the exact signature of FormalConjectures/ErdosProblems/128.lean::Erdos128.erdos_128 at constant 1/39."
+
+status:
+  scope: "Proves Erdos128.erdos_128_constant_39 completely without sorry or nonstandard axioms for every finite graph."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  notes: "Kernel-checked in Lean 4 with standard axioms only (propext, Classical.choice, Quot.sound)."
+
+fidelity:
+  divergences: "Proves the unconditional 1/39 bound rather than the open 1/50 conjecture; uses the exact upstream SimpleGraph/induce/ncard/CliqueFree signature."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "All 16 Lean modules compiled cleanly with zero warnings, zero sorry, zero native_decide, and strictly standard axioms."
+
+alignment:
+  namespace: "Erdos128"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/128.lean::Erdos128.erdos_128"
+      lean: "Erdos128.erdos_128_constant_39"
+      module: "Challenge"
+      status: "partial"
+      note: "Unconditional all-n 1/39 bound (strictly stronger than Razborov 2022's asymptotic 27/1024)."
+
+acknowledgements: "Lean 4, Mathlib, Paul Erdos, Alexander Razborov, and the Google DeepMind Formal Conjectures repository."

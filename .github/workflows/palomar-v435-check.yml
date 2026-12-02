@@ -15,6 +15,7 @@ jobs:
         pkg:
           - arxiv_2605_02731_dean_k3
           - erdos_1042_triple
+          - erdos_128_constant_39
           - green_21_le12
           - green_21_le16
           - green_21_milicevic
@@ -39,9 +40,13 @@ jobs:
           curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      - name: Verify committed lake-manifest.json and LICENSE (Palomar parity)
+        run: |
+          test -f lake-manifest.json || (echo "ERROR: missing committed lake-manifest.json (Palomar rejects TOML projects without it)" && exit 1)
+          test -f LICENSE || (echo "ERROR: missing committed LICENSE" && exit 1)
+
       - name: Fetch Mathlib cache
         run: |
-          if [ ! -f lake-manifest.json ]; then lake update mathlib; fi
           lake exe cache get
 
       - name: Build Challenge and Solution
