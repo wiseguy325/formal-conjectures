@@ -1,0 +1,46 @@
+name: Palomar Lean v4.35 Pre-Check
+
+on:
+  push:
+    branches: [palomar-submissions]
+  workflow_dispatch:
+
+jobs:
+  build-package:
+    name: Build ${{ matrix.pkg }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg:
+          - arxiv_2605_02731_dean_k3
+          - erdos_1042_triple
+          - oeis_179524_conj1_2
+          - oeis_179524_conj3
+          - oeis_179524_conj4
+          - oeis_179524_conj5
+          - oeis_179537_conj1
+          - oeis_179537_conj3
+          - oeis_190969_conj2
+          - oeis_208425_conj1
+          - oeis_79727_conj3
+    defaults:
+      run:
+        working-directory: ${{ matrix.pkg }}
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        run: |
+          if [ ! -f lake-manifest.json ]; then lake update mathlib; fi
+          lake exe cache get
+
+      - name: Build Challenge and Solution
+        run: |
+          lake build Challenge Solution
