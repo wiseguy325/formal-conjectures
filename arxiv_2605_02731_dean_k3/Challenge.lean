@@ -14,6 +14,10 @@ is divisible by $3$ (Chen and Saito, J. Combin. Theory Ser. B, 1994; arXiv:2605.
 
 open SimpleGraph
 
+/-- `G.cycleLengths` is the set of lengths of the cycles in `G`. -/
+def SimpleGraph.cycleLengths {α : Type*} (G : SimpleGraph α) : Set ℕ :=
+  {m | ∃ (a : α) (w : G.Walk a a), w.IsCycle ∧ w.length = m}
+
 namespace Arxiv.«2605.02731»
 
 /--

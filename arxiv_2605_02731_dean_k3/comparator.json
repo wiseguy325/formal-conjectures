@@ -4,7 +4,9 @@
   "theorem_names": [
     "Arxiv.\u00ab2605.02731\u00bb.dean_conjecture.variants.three"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "SimpleGraph.cycleLengths"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

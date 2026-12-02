@@ -596,11 +596,18 @@ private lemma QPoly_natDegree_le (j : ℕ) : (QPoly j).natDegree ≤ j := by
     have : n ≠ 0 := by omega
     simp [this]
   rw [Polynomial.coeff_sub, hC, sub_zero]
-  conv_lhs =>
-    rw [hcomp]
-    arg 1
-    arg 2
-    rw [hsum]
+  have hrew :
+      -(Polynomial.X + Polynomial.C ((j : ℚ) + 1)) * (Polynomial.C (2 * (j : ℚ) + 1) - Polynomial.X) *
+          (hPoly j).comp (Polynomial.X + 1) -
+        Polynomial.X ^ 2 * hPoly j =
+      -(Polynomial.X + Polynomial.C ((j : ℚ) + 1)) * (Polynomial.C (2 * (j : ℚ) + 1) - Polynomial.X) *
+          (∑ d ∈ Finset.range (j + 1), Polynomial.C ((hPoly j).coeff d) * (Polynomial.X + 1) ^ d) -
+        Polynomial.X ^ 2 *
+          (∑ d ∈ Finset.range (j + 1), Polynomial.C ((hPoly j).coeff d) * Polynomial.X ^ d) := by
+    congr 1
+    · rw [hcomp]
+    · exact congrArg (Polynomial.X ^ 2 * ·) hsum
+  rw [hrew]
   rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, Polynomial.finsetSum_coeff]
   apply Finset.sum_eq_zero
   intro d hd

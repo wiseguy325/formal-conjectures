@@ -378,13 +378,13 @@ private lemma one_le_prod_Ioi_chebRoot {n : ℕ} (hn : 1 ≤ n) :
   have hsq : 1 ≤ P ^ 2 := by
     rw [prod_Ioi_abs_sq_eq]
     calc (1 : ℝ) = ∏ _i : Fin n, (1 : ℝ) := by simp
-      _ ≤ ∏ i : Fin n, ∏ j ∈ Finset.univ.erase i, |chebRoot n i - chebRoot n j| :=
-          Finset.prod_le_prod (fun _ _ => zero_le_one) fun i _ => by
-            have hderiv := eval_derivative_prod_X_sub_C (chebRoot n) i
-            rw [← cheb_eq_prod_real hn] at hderiv
-            have h1 := one_le_abs_deriv_cheb_root hn i
-            rw [hderiv, Finset.abs_prod] at h1
-            exact h1
+      _ ≤ ∏ i : Fin n, ∏ j ∈ Finset.univ.erase i, |chebRoot n i - chebRoot n j| := by
+          gcongr with i _
+          have hderiv := eval_derivative_prod_X_sub_C (chebRoot n) i
+          rw [← cheb_eq_prod_real hn] at hderiv
+          have h1 := one_le_abs_deriv_cheb_root hn i
+          rw [hderiv, Finset.abs_prod] at h1
+          exact h1
   nlinarith
 
 private lemma vandermonde_det_eq_chebBasis_det (n : ℕ) (x : Fin n → ℝ) :
@@ -435,9 +435,9 @@ private lemma prod_Ioi_abs_le_factorial_mul_two_pow (n : ℕ) (x : Fin n → ℝ
           rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
         rw [hsign, one_mul, Finset.abs_prod]
         calc ∏ i : Fin n, |M (σ i) i|
-            ≤ ∏ _i : Fin n, (2 : ℝ) :=
-              Finset.prod_le_prod (fun i _ => abs_nonneg _)
-                (fun i _ => chebBasis_abs_le_two (i : ℕ) (hx (σ i)))
+            ≤ ∏ _i : Fin n, (2 : ℝ) := by
+              gcongr with i _
+              exact chebBasis_abs_le_two (i : ℕ) (hx (σ i))
           _ = 2 ^ n := by simp
     _ = (n.factorial : ℝ) * 2 ^ n := by
         simp [Fintype.card_perm]
@@ -1225,11 +1225,8 @@ private lemma dist_le_one_of_connected_transfiniteDiameter_le_quarter {F : Set �
         exact h1
       have hle1 : (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, ((D / 4) * |chebRoot n i - chebRoot n j|)) ≤
           ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, dist (z i) (z j) := by
-        refine Finset.prod_le_prod
-          (fun i _ => Finset.prod_nonneg fun j _ => mul_nonneg (by positivity) (abs_nonneg _))
-          (fun i _ => Finset.prod_le_prod
-            (fun j _ => mul_nonneg (by positivity) (abs_nonneg _))
-            (fun j hj => hterm i j hj))
+        gcongr with i _ j hj
+        exact hterm i j hj
       have hfac : (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, ((D / 4) * |chebRoot n i - chebRoot n j|)) =
           (D / 4) ^ n.choose 2 *
             ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, |chebRoot n i - chebRoot n j| := by
