@@ -52,3 +52,8 @@ jobs:
       - name: Build Challenge and Solution
         run: |
           lake build Challenge Solution
+
+      - name: Verify clean working tree after build (Palomar parity)
+        run: |
+          git status --porcelain .
+          test -z "$(git status --porcelain .)" || (echo "ERROR: lake build modified tracked/untracked files (Palomar rejects repository changes)" && exit 1)
