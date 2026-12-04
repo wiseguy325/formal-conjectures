@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Arxiv.\u00ab2605.02731\u00bb.dean_conjecture.variants.three"
+    "Arxiv2605_02731.dean_conjecture.variants.three"
   ],
   "definition_names": [
     "SimpleGraph.cycleLengths"

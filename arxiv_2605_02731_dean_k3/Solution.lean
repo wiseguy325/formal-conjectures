@@ -41,7 +41,7 @@ open SimpleGraph
 def SimpleGraph.cycleLengths {α : Type*} (G : SimpleGraph α) : Set ℕ :=
   {m | ∃ (a : α) (w : G.Walk a a), w.IsCycle ∧ w.length = m}
 
-namespace Arxiv.«2605.02731»
+namespace Arxiv2605_02731
 
 section DeanThreeHelpers
 
@@ -5229,4 +5229,4 @@ theorem dean_conjecture.variants.three {V : Type} [Fintype V] [DecidableEq V]
   end_block_reduction chen_saito_two_connected G hG
 
 
-end Arxiv.«2605.02731»
+end Arxiv2605_02731

@@ -33,7 +33,8 @@ sources:
     id: "https://oeis.org/A179524"
     type: "web discussion"
     location: "Comments (Zhi-Wei Sun, Jul 01 2010)"
-    relationship: "other"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
     note: "Original statement of conjecture5 formalized in FormalConjectures/OEIS/179524.lean."
 
 related_formalizations:

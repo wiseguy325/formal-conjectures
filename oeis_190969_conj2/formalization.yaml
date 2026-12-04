@@ -33,7 +33,8 @@ sources:
     id: "https://oeis.org/A190969"
     type: "web discussion"
     location: "Comments (Zhi-Wei Sun, Mar 13 2013)"
-    relationship: "other"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
     note: "States conjecture_2 formalized in FormalConjectures/OEIS/190969.lean."
 
 related_formalizations:

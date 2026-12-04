@@ -78,10 +78,10 @@ review:
   notes: "Statement audited byte-for-byte against FormalConjectures/Arxiv/2605.02731/DeanCycles.lean."
 
 alignment:
-  namespace: "Arxiv.\u00ab2605.02731\u00bb"
+  namespace: "Arxiv2605_02731"
   statements:
     - source: "FormalConjectures/Arxiv/2605.02731/DeanCycles.lean::Arxiv.\u00ab2605.02731\u00bb.dean_conjecture.variants.three"
-      lean: "Arxiv.\u00ab2605.02731\u00bb.dean_conjecture.variants.three"
+      lean: "Arxiv2605_02731.dean_conjecture.variants.three"
       module: "Challenge"
       status: "proved"
       note: "Exact match to upstream statement."
