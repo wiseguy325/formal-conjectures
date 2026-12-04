@@ -19,26 +19,11 @@ classification:
   msc2020: ["11A07", "11B65", "11G05"]
 
 sources:
-  - title: "Self-contained Lean 4 proof of OeisA190969.conjecture_2"
-    type: "original-proof"
-    relationship: "other"
-    note: "Clausen-Legendre modulo p^3 lift and CM endomorphism proof over Q(sqrt(-7)); checked OEIS A190969 and arXiv:1211.1588."
-  - title: "Conjectures involving primes and quadratic forms"
-    authors:
-      - "Zhi-Wei Sun"
-    id: "https://arxiv.org/abs/1211.1588"
-    type: "paper"
-    relationship: "background"
-    note: "Background reference cited in FormalConjectures/OEIS/190969.lean."
-  - title: "OEIS A190969: a(n) = 5*a(n-1) - 8*a(n-2) with a(0)=0, a(1)=1"
-    contributors:
-      - name: "Zhi-Wei Sun"
-        role: "problem-proposer"
-    id: "https://oeis.org/A190969"
-    type: "web discussion"
-    location: "Comments (Zhi-Wei Sun, Mar 13 2013)"
-    relationship: "other"
-    note: "States conjecture_2 formalized in FormalConjectures/OEIS/190969.lean."
+  - title: "OEIS A190969"
+    type: "website"
+    url: "https://oeis.org/A190969"
+    relationship: "substantive-source"
+    note: "Source of the supercongruence conjecture formalized here; the Lean 4 proof in Solution.lean was constructed for this submission (literature check on OEIS A190969 and arXiv found no prior published proof)."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures"

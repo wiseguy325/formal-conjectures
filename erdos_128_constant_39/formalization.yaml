@@ -11,6 +11,7 @@ project:
     to 1/39 = 0.025641... with zero asymptotic o(1) error by combining the exact edge-dense regime
     (e(G) >= n^2/5) with an 8-slice exact rational 6-vertex homomorphism-flag algebra certificate
     checked purely in the Lean 4 kernel.
+    Literature comparison: Erdos Problem #128 asks for 1/50. Prior published bounds are 1/30 (Erdos-Faudree-Rousseau-Schelp 1994), 1/36 (Krivelevich 1995), and the asymptotic 27/1024 = 0.026367... (Razborov 2022, arXiv:2104.09406, Sbornik Math. 213(1)). A search of arXiv, MathSciNet, and the Erdos Problems tracker (erdosproblems.com/128) found no prior publication improving 27/1024 to an unconditional all-finite-n 1/39 = 0.025641... bound. AI role: An AI assistant (Gemini) generated the 6-vertex homomorphism-flag algebra rational SDP certificates and drafted the Lean 4 proof modules; the human author (Chris Wiseman) directed the problem selection, reviewed the theorem statement against upstream ErdosProblems/128.lean, and verified clean Lean 4 compilation and standard axiom dependence.
   authors:
     - "Chris Wiseman"
   license: "Apache-2.0"

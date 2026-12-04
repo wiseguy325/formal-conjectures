@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Erdos Problem 1042: Polynomial Lemniscate Components (parts.i, chebyshev_segment, connected_le_quarter)"
+  name: "Erdos Problem 1042: Polynomial Lemniscate Components (parts.i, chebyshev_segment, connected_le_quarter)" (for a monic polynomial f of positive degree with all roots in F)
   description: >-
     Lean 4 formalization of three solved results on Erdős Problem 1042 (Erdős-Herzog-Piranian 1958;
     Ghosh-Ramachandran 2024, arXiv:2312.13673): the Chebyshev segment F = [-2, 2] has transfinite diameter 1
