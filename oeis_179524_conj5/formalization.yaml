@@ -19,11 +19,22 @@ classification:
   msc2020: ["11A07", "11B65"]
 
 sources:
-  - title: "OEIS A179524"
-    type: "website"
-    url: "https://oeis.org/A179524"
-    relationship: "substantive-source"
-    note: "Source of the supercongruence conjecture formalized here; the Lean 4 proof in Solution.lean was constructed for this submission (literature check on OEIS A179524 and arXiv found no prior published proof)."
+  - title: "Open Conjectures on Congruences"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "https://arxiv.org/abs/0911.5665"
+    type: "paper"
+    relationship: "background"
+    note: "Background reference cited in FormalConjectures/OEIS/179524.lean."
+  - title: "OEIS A179524: a(n) = sum_{k=0}^n (-4)^k * C(n,k)^2 * C(n-k,k)^2"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    id: "https://oeis.org/A179524"
+    type: "web discussion"
+    location: "Comments (Zhi-Wei Sun, Jul 01 2010)"
+    relationship: "other"
+    note: "Original statement of conjecture5 formalized in FormalConjectures/OEIS/179524.lean."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures"

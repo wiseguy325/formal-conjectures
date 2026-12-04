@@ -2,13 +2,14 @@
 version: "v0.4"
 
 project:
-  name: "Erdos Problem 1042: Polynomial Lemniscate Components (parts.i, chebyshev_segment, connected_le_quarter)" (for a monic polynomial f of positive degree with all roots in F)
+  name: "Erdos Problem 1042: Polynomial Lemniscate Components (parts.i, chebyshev_segment, connected_le_quarter)"
   description: >-
     Lean 4 formalization of three solved results on Erdős Problem 1042 (Erdős-Herzog-Piranian 1958;
     Ghosh-Ramachandran 2024, arXiv:2312.13673): the Chebyshev segment F = [-2, 2] has transfinite diameter 1
     and yields n connected components of {|Q_n(z)| < 1} for every n >= 1 (proving erdos_1042.parts.i and
     erdos_1042.variants.chebyshev_segment), and if a closed connected F has positive transfinite diameter <= 1/4
     then {|f(z)| < 1} is connected (proving erdos_1042.variants.connected_le_quarter).
+    Specifically, the connectedness theorem applies to a monic polynomial f of positive degree with all roots in F.
   authors:
     - "Chris Wiseman"
   license: "Apache-2.0"
