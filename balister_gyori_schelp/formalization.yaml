@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Balister–Győri–Schelp Conjecture Proof"
+  description: >-
+    Formal Lean 4 proof of the sufficiency direction of the Balister–Győri–Schelp
+    conjecture: for s >= 2, every zero-sum list of 2^(s-1) nonzero vectors in F_2^s
+    is the prescribed-difference profile of a perfect matching of F_2^s. Follows the
+    even-flag change of coordinates, Pauli/subset algebra, odd tree parity, and
+    Pfaffian matching-extraction argument of arXiv:2611.32557 (Theorem 1.1, sections 2-5).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "15A15"]
+
+sources:
+  - title: "A Proof of the Balister–Győri–Schelp Conjecture on Perfect Matchings with Prescribed Differences"
+    authors: ["Aryeh Lev Zabokritskiy (Yohananov)"]
+    id: "https://arxiv.org/abs/2611.32557"
+    type: "paper"
+    location: "Theorem 1.1 (sufficiency direction), sections 2-5"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proof formalized in this package (as noted in the PR #8758 review)."
+  - title: "Perfect Matchings with Prescribed Differences Beyond Hall: The Two-Hole Problem"
+    authors: ["Aryeh Lev Zabokritskiy (Yohananov)"]
+    id: "https://arxiv.org/abs/2607.08630"
+    type: "paper"
+    location: "Conjecture 1"
+    relationship: "background"
+    note: "Source of the conjecture statement formalized in FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves Arxiv.2607.08630.balister_gyori_schelp_conjecture from FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+
+status:
+  scope: >-
+    Proves Arxiv2607_08630.balister_gyori_schelp_conjecture completely without sorry,
+    native_decide, or nonstandard axioms, matching FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean verbatim
+    (aside from renaming the guillemet namespace to Arxiv2607_08630). Uses
+    set_option maxHeartbeats 1200000 in Solution/TreeParity.lean line 1581.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Lean 4 formalization first posted and approved on formal-conjectures PR #8758 (2026-11-30); repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "Namespace Arxiv.«2607.08630» renamed to Arxiv2607_08630 (no guillemets) for comparator compatibility; 𝔽 and 𝔽₂ inlined verbatim from FormalConjecturesForMathlib/Data/ZMod/Fp.lean. Theorem statement matches upstream verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement audited verbatim against FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "Arxiv2607_08630"
+  statements:
+    - source: "FormalConjectures/Arxiv/2607.08630/BalisterGyoriSchelp.lean::Arxiv.«2607.08630».balister_gyori_schelp_conjecture"
+      lean: "Arxiv2607_08630.balister_gyori_schelp_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement (guillemets removed from namespace)."
+
+acknowledgements: "Proof by Aryeh Lev Zabokritskiy (Yohananov), arXiv:2611.32557. Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
