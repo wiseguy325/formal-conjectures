@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Uniqueness of Minimum-Surface Integral Boxes"
+  description: >-
+    Formal disproof in Lean 4 of Rotgé and Tenenbaum's question (arXiv:2602.02349) on
+    whether the sorted edge-length tuple of a minimum-surface positive integral box of fixed
+    volume n and dimension k >= 2 is always unique. For k = 3 and the squarefree 9-prime volume
+    n = 443 * 631 * 1103 * 1601 * 2309 * 2707 * 3499 * 5171 * 6299 =
+    351643186705871067273690732127, two distinct sorted boxes (6178894597, 7534038409,
+    7553767099) and (6363445069, 6894260689, 8015344747) both attain the global minimum
+    half-surface area 150136331390474545767.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11D72", "52B10"]
+
+sources:
+  - title: "Integral boxes of minimal surface are non-unique in every dimension k >= 3, for infinitely many volumes"
+    authors:
+      - "Yi Yu"
+    id: "https://doi.org/10.5281/zenodo.24889582"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Published 2026-12-06 for all k >= 3, building on Robert Smith's 2026-11-29 k = 3
+      counterexample. This submission independently proves only the negation of the universal
+      uniqueness statement via a separate k = 3 nine-prime squarefree counterexample
+      (n = 351643186705871067273690732127), first posted 2026-11-29 in
+      google-deepmind/formal-conjectures PR #8687; no priority is claimed.
+  - title: "On integral boxes of minimal surface"
+    authors:
+      - "Jonathan Rotgé"
+      - "Gérald Tenenbaum"
+    id: "https://arxiv.org/abs/2602.02349"
+    type: "paper"
+    location: "Introduction, question following equation (1.1)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Source of the question formalized in FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Disproves Arxiv.«2602.02349».minimum_surface_box_unique from FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000241&version=1"
+    relationship: "independent"
+    note: "Separate independent all-dimensions (k >= 3) non-uniqueness entry linked in open formal-conjectures PR #11359; this submission independently formalizes only the k = 3 counterexample from PR #8687 (posted 2026-11-29)."
+
+status:
+  scope: >-
+    Disproves Arxiv2602_02349.minimum_surface_box_unique by exhibiting two distinct sorted
+    three-dimensional positive integral boxes of volume 351643186705871067273690732127 achieving
+    the global minimum half-surface area 150136331390474545767. Partitions with a bucket of size
+    at most two are ruled out by inequality and all remaining 3+3+3 partitions are checked by
+    kernel-verified recursion (no native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted counterexample search and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Original Lean 4 proof first posted and approved on formal-conjectures PR #8687 under Lean 4.33.1; repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: >-
+    The theorem is stated as the negation of upstream minimum_surface_box_unique because this
+    submission disproves the question. The namespace is spelled Arxiv2602_02349 instead of
+    Arxiv.«2602.02349» so the exported declaration name uses plain canonical identifier
+    components without escaped guillemets. The definitions SideTuple, halfSurfaceArea,
+    IsAdmissible, and IsMinimizer match upstream verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Counterexample and definitions audited verbatim against FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "Arxiv2602_02349"
+  statements:
+    - source: "FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean::Arxiv.«2602.02349».minimum_surface_box_unique"
+      lean: "Arxiv2602_02349.minimum_surface_box_unique"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the original universal statement (negated theorem type); namespace renamed from Arxiv.«2602.02349» to plain canonical Arxiv2602_02349."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
