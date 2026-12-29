@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A190969 Conjecture 1 Proof"
+  description: >-
+    Formal Lean 4 proof of Zhi-Wei Sun's supercongruence on OEIS A190969:
+    for every odd prime p, sum_{k=0}^{p-1} a(4k) C(2k,k)^3 / (-4096)^k = 0 mod p^2,
+    where a(0) = 0, a(1) = 1, and a(n+2) = 5 a(n+1) - 8 a(n). Handles p = 7 directly,
+    inert primes (Legendre(-7/p) = -1), and split primes (Legendre(-7/p) = 1) in ZMod (p^2).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B39", "11B65"]
+
+sources:
+  - title: "Presencis Verified Proof Ledger entry OEIS_A190969_c1.lean"
+    id: "https://huggingface.co/datasets/presencis/verified-proof-ledger"
+    type: "other"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Public verified-proof ledger (presencis.dev) listing a Lean 4 proof
+      OEIS_A190969_c1.lean of OEIS A190969 Conjecture 1; not opened or consulted.
+      This package proves OeisA190969.conjecture_1 independently, first posted
+      2026-11-30 on google-deepmind/formal-conjectures PR #8760; no priority is claimed.
+  - title: "OEIS A190969: a(n) = 5a(n-1) - 8a(n-2), a(0)=0, a(1)=1"
+    id: "https://oeis.org/A190969"
+    type: "other"
+    location: "Comments (Zhi-Wei Sun, Mar 13 2013)"
+    relationship: "background"
+    note: "Source of the conjecture statement formalized in FormalConjectures/OEIS/190969.lean."
+  - title: "Conjectures on representations involving primes"
+    authors: ["Zhi-Wei Sun"]
+    id: "https://arxiv.org/abs/1211.1588"
+    type: "paper"
+    relationship: "background"
+    note: "Background reference listed in FormalConjectures/OEIS/190969.lean (upstream comment lists a different title)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA190969.conjecture_1 from FormalConjectures/OEIS/190969.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000075&version=1"
+    relationship: "other"
+    note: "Sibling conjecture_2 in the same OEIS A190969 file, already linked on main."
+  - id: "https://huggingface.co/datasets/presencis/verified-proof-ledger"
+    relationship: "independent"
+    note: "Public Lean 4 proof ledger listing OEIS_A190969_c1.lean (also cataloged at presencis.dev); not opened or consulted."
+  - id: "https://github.com/kolinhuang0427/open-math-results"
+    relationship: "independent"
+    note: "Public repository also listing an oeis-A190969 entry on Sun's OEIS A190969 supercongruences; not opened or consulted."
+
+status:
+  scope: >-
+    Proves OeisA190969.conjecture_1 completely without sorry, native_decide, or
+    nonstandard axioms, matching FormalConjectures/OEIS/190969.lean verbatim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Lean 4 proof first posted and approved on formal-conjectures PR #8760 (2026-11-30); repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "None known. Definitions OeisA190969.a and OeisA190969.sMod and theorem OeisA190969.conjecture_1 match FormalConjectures/OEIS/190969.lean verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited verbatim against FormalConjectures/OEIS/190969.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "OeisA190969"
+  statements:
+    - source: "FormalConjectures/OEIS/190969.lean::OeisA190969.conjecture_1"
+      lean: "OeisA190969.conjecture_1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
