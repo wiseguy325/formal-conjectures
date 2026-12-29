@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A092243 Positive Return Beyond 250000"
+  description: >-
+    Kernel-verified Lean 4 proof of OeisA92243.conjecture1, establishing that the
+    prime-gap tug-of-war score a(n) returns strictly positive beyond n = 250000 at
+    the explicit witness n = 261150 (0-indexed p_261150 = 3666581, a(261150) = 1 > 0).
+    Verified purely in the Lean kernel (no native_decide) via a proved-sound
+    bit-parallel odd prime sieve, SWAR popcount, and consecutive prime-gap
+    transition scanner over Nat bitmasks.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11Y11"]
+
+sources:
+  - title: "OEIS/92243: Lean 4 proof of the open statement OeisA92243.conjecture1 (a(261150) = 1)"
+    id: "https://github.com/google-deepmind/formal-conjectures/issues/8403"
+    type: "web discussion"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Open GitHub issue posted 2026-11-27 by GitHub user mrigankswork reporting a Lean 4
+      proof of OeisA92243.conjecture1 (a(261150) = 1); not consulted. This submission gives
+      an independent, self-contained kernel-verified proof (no native_decide) first posted
+      2026-11-29 in google-deepmind/formal-conjectures PR #8626; no priority is claimed.
+  - title: "OEIS A092243: Score at stage n in tug of war between prime gap increases vs. prime gap decreases"
+    id: "https://oeis.org/A092243"
+    type: "other"
+    location: "Comments / Conjectures"
+    relationship: "background"
+    note: "Source of the conjecture statement formalized in FormalConjectures/OEIS/92243.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA92243.conjecture1 from FormalConjectures/OEIS/92243.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+  - id: "https://github.com/google-deepmind/formal-conjectures/issues/8403"
+    relationship: "independent"
+    note: "Earlier open issue (2026-11-27, GitHub user mrigankswork) reporting a Lean 4 proof of OeisA92243.conjecture1 (a(261150) = 1); not consulted."
+
+status:
+  scope: >-
+    Proves OeisA92243.conjecture1 completely without sorry, native_decide, or
+    nonstandard axioms, matching FormalConjectures/OEIS/92243.lean verbatim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Original Lean 4 proof first posted and approved on formal-conjectures PR #8626 under Lean 4.33.1; repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "None known. The definitions primeGap and a and the theorem statement conjecture1 match FormalConjectures/OEIS/92243.lean verbatim (using 0-indexed Nat.nth Nat.Prime, so p_261150 = 3666581 is the 261151st prime)."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited verbatim against FormalConjectures/OEIS/92243.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "OeisA92243"
+  statements:
+    - source: "FormalConjectures/OEIS/92243.lean::OeisA92243.conjecture1"
+      lean: "OeisA92243.conjecture1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
