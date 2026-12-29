@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A179537 Conjectures 2 and 4"
+  description: >-
+    Formal Lean 4 proofs of two supercongruences of Zhi-Wei Sun for the sequence
+    a(n) = sum_{k=0}^n C(n,k)^2 C(n-k,k)^2 (-16)^k (OEIS A179537): the alternating
+    partial sum modulo p^2 when (p/7) = -1, and the weighted partial sum
+    sum_{k=0}^{p-1} (42k+37)(-1)^k a(k) = p(21(p/7)+16) mod p^2 for every prime p
+    (including p = 7).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65"]
+
+sources:
+  - title: "The prime congruence in Sun's A179537 conjecture"
+    authors: ["Riley Sturgill"]
+    id: "https://hexagonmath.org/2612.04000v1"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Public preprint on Hexagon Math (hexagon:2612.04000v1, December 2026); not opened or consulted.
+      This package proves OeisA179537.conjecture2 and OeisA179537.conjecture4
+      independently, first posted 2026-11-29 on google-deepmind/formal-conjectures
+      PR #8673 (updated for p = 7 in commit 3dd34f60f2f09250586a0cf82a43d2e296ddc23f);
+      no priority is claimed.
+  - title: "Presencis Verified Proof Ledger entries OEIS_A179537_c2.lean and OEIS_A179537_c4.lean"
+    id: "https://huggingface.co/datasets/presencis/verified-proof-ledger"
+    type: "other"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Public verified-proof ledger (presencis.dev) listing Lean 4 proofs
+      OEIS_A179537_c2.lean and OEIS_A179537_c4.lean; not opened or consulted;
+      no priority is claimed.
+  - title: "OEIS A179537: a(n) = sum_{k=0..n} C(n,k)^2 C(n-k,k)^2 (-16)^k"
+    id: "https://oeis.org/A179537"
+    type: "other"
+    location: "Comments (Zhi-Wei Sun, July 2010)"
+    relationship: "background"
+    note: "Source of the conjecture statements formalized in FormalConjectures/OEIS/179537.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA179537.conjecture2 and OeisA179537.conjecture4 from FormalConjectures/OEIS/179537.lean (commit 2512c4587496855544953c73874432e58fa3ab6d, plus p = 7 update from PR #8673 commit 3dd34f60f2f09250586a0cf82a43d2e296ddc23f)."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000038&version=1"
+    relationship: "other"
+    note: "Sibling conjecture1 in the same OEIS A179537 file, already linked on main."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000039&version=1"
+    relationship: "other"
+    note: "Sibling conjecture3 in the same OEIS A179537 file, already linked on main."
+  - id: "https://huggingface.co/datasets/presencis/verified-proof-ledger"
+    relationship: "independent"
+    note: "Public Lean 4 proof ledger listing OEIS_A179537_c2.lean and OEIS_A179537_c4.lean; not opened or consulted."
+
+status:
+  scope: >-
+    Proves OeisA179537.conjecture2 and OeisA179537.conjecture4 (for all primes p,
+    including p = 7) completely without sorry, native_decide, or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Lean 4 proof first posted 2026-11-29 on formal-conjectures PR #8673 (p = 7 update added in commit 3dd34f60f2f09250586a0cf82a43d2e296ddc23f and approved 2026-11-30); repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "conjecture4 drops the (_hp7 : p ≠ 7) hypothesis from main so it covers every prime including p = 7, matching the review-approved PR #8673 commit 3dd34f60f2f09250586a0cf82a43d2e296ddc23f. Definition a and theorem conjecture2 match main verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definition audited against FormalConjectures/OEIS/179537.lean (commit 2512c4587496855544953c73874432e58fa3ab6d) plus PR #8673 commit 3dd34f60f2f09250586a0cf82a43d2e296ddc23f. Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "OeisA179537"
+  statements:
+    - source: "FormalConjectures/OEIS/179537.lean::OeisA179537.conjecture2"
+      lean: "OeisA179537.conjecture2"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+    - source: "FormalConjectures/OEIS/179537.lean::OeisA179537.conjecture4"
+      lean: "OeisA179537.conjecture4"
+      module: "Challenge"
+      status: "proved"
+      note: "Removes _hp7 : p ≠ 7 so the theorem covers every prime including p = 7, as requested and approved in PR #8673."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
