@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniform Additive VC_n Dimension Bound for Convex Sets in R^{n+1}"
+  description: >-
+    Formal Lean 4 proof that every convex set in R^{n+1} has additive VC_n dimension at
+    most 2 for all n >= 2 and at most 3 for all n >= 1, establishing both the uniform
+    bound VCDimConvex.hasAddVCNDimAtMost_n_two_of_convex_rn_add_one (d = 3, for n != 0)
+    and the exponential bound VCDimConvex.exists_exponential_bound_hasAddVCNDimAtMost_n_of_convex_rn_add_one
+    (taking c = 3, for n >= 1).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05D10", "52A20"]
+
+sources:
+  - title: "Exact Additive VC_2-Dimension in R^3 and a Single-Exponential VC_n Bound for Convex Sets in R^{n+1}"
+    authors:
+      - "Sai Smaran S B"
+    id: "https://hexagonmath.org/2612.00229v1"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Posted 2026-12-02 on Hexagon Math, establishing the n = 2 bound in R^3 and a
+      single-exponential VC_n bound (65536^n) in R^{n+1}; not consulted. This submission
+      independently proves both the uniform bound d = 3 for all n >= 1 (via d = 2 for
+      n >= 2 using generic perturbation and a 3^(n-2) odd-parity chamber count) and the
+      exponential bound with c = 3, first posted 2026-11-29 in
+      google-deepmind/formal-conjectures PR #8685; no priority is claimed.
+  - title: "FormalConjectures/Other/VCDimConvex.lean: VC_n dimension of convex sets in R^n, R^{n+1}, R^{n+2}"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/2512c4587496855544953c73874432e58fa3ab6d/FormalConjectures/Other/VCDimConvex.lean"
+    type: "other"
+    relationship: "background"
+    note: "Source of the two conjecture statements formalized here."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves both open bounds in FormalConjectures/Other/VCDimConvex.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000053"
+    relationship: "other"
+    note: "Sibling theorem hasAddVCNDimAtMost_two_two_of_convex_r3 (n = 2 in R^3) in the same file, already linked on main; not consulted."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000134"
+    relationship: "other"
+    note: "Three sibling theorems (R^2, R^3, and R^{n+2}) in the same file, already linked on main; not consulted."
+  - id: "https://hexagonmath.org/2612.00229v1"
+    relationship: "independent"
+    note: "Independent Lean 4 preprint by Sai Smaran S B (2026-12-02) proving the n = 2 bound in R^3 and a single-exponential bound (65536^n) in R^{n+1}; not opened or consulted."
+  - id: "https://github.com/lefttosolve2/open-math-agents"
+    relationship: "independent"
+    note: "Public repository also containing a Lean file for VCDimConvex.hasAddVCNDimAtMost_n_two_of_convex_rn_add_one; not opened or consulted."
+
+status:
+  scope: >-
+    Proves VCDimConvex.exists_exponential_bound_hasAddVCNDimAtMost_n_of_convex_rn_add_one
+    and VCDimConvex.hasAddVCNDimAtMost_n_two_of_convex_rn_add_one completely without sorry,
+    native_decide, or nonstandard axioms, matching FormalConjectures/Other/VCDimConvex.lean
+    verbatim. Note that the compared theorems state the uniform bound d = 3 (for n != 0)
+    and the existence of c >= 2 with bound c^n (for n >= 1); the sharper d = 2 bound for
+    n >= 2 is proved as an intermediate theorem in Solution/VCDimConvex.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Original Lean 4 proof first posted and approved on formal-conjectures PR #8685 under Lean 4.33.1; repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: >-
+    None known. HasAddVCNDimAtMost (inlined in Challenge.lean as the additive form of
+    FormalConjecturesForMathlib.Combinatorics.Additive.VCDim.HasMulVCNDimAtMost) and both
+    theorem statements match FormalConjectures/Other/VCDimConvex.lean verbatim. Note that
+    the upstream declaration name hasAddVCNDimAtMost_n_two_of_convex_rn_add_one retains
+    the historical suffix _two_ while its formal statement asserts the bound 3 for all
+    n != 0; in Solution.lean the unused hypothesis binder hn is spelled _hn to satisfy
+    the unused-variables linter without changing the type.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Definition and statements audited verbatim against FormalConjectures/Other/VCDimConvex.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "VCDimConvex"
+  statements:
+    - source: "FormalConjectures/Other/VCDimConvex.lean::VCDimConvex.exists_exponential_bound_hasAddVCNDimAtMost_n_of_convex_rn_add_one"
+      lean: "VCDimConvex.exists_exponential_bound_hasAddVCNDimAtMost_n_of_convex_rn_add_one"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement (witnessed by c = 3)."
+    - source: "FormalConjectures/Other/VCDimConvex.lean::VCDimConvex.hasAddVCNDimAtMost_n_two_of_convex_rn_add_one"
+      lean: "VCDimConvex.hasAddVCNDimAtMost_n_two_of_convex_rn_add_one"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement (bound 3 for all n != 0; upstream name retains _two_)."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
