@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A331631 Permutation Proof"
+  description: >-
+    Formal proof in Lean 4 that the OEIS A331631 greedy geometric-block sequence
+    (repeatedly tripling the least unused positive integer until the seed's decimal
+    digits reappear contiguously) is well-defined and is a permutation of the positive
+    integers. The proof establishes a general leading-digit suffix theorem for irrational
+    log(a)/log(b) via Dirichlet pigeonhole approximation and a general bijection theorem
+    for greedy least-missing geometric-block sequences.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11J71"]
+
+sources:
+  - title: "Proof that the OEIS A331631 tripling-digits greedy block sequence is a permutation of the positive integers"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original proof and Lean 4 formalization constructed for this submission; literature check on OEIS A331631 and arXiv found no prior published proof."
+  - title: "OEIS A331631: Start with least unused positive integer and triple until the seed's decimal digits reappear"
+    id: "https://oeis.org/A331631"
+    type: "other"
+    location: "Crossrefs / Comments"
+    relationship: "background"
+    note: "Source of the conjecture statement formalized in FormalConjectures/OEIS/331631.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA331631.conjecture from FormalConjectures/OEIS/331631.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+
+status:
+  scope: >-
+    Proves OeisA331631.conjecture completely without sorry or nonstandard axioms,
+    matching the exact statement in FormalConjectures/OEIS/331631.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Original Lean 4 proof first posted and approved on formal-conjectures PR #8625 under Lean 4.33.1; repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "None known. All definitions and the theorem statement match FormalConjectures/OEIS/331631.lean verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited verbatim against FormalConjectures/OEIS/331631.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "OeisA331631"
+  statements:
+    - source: "FormalConjectures/OEIS/331631.lean::OeisA331631.conjecture"
+      lean: "OeisA331631.conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
