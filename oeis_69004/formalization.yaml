@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of OEIS A069004 Lower Bound (5 a(n) >= pi(n))"
+  description: >-
+    Formal Lean 4 disproof of OeisA69004.conjecture2.variants.without_upper_bound,
+    showing there exists n > 1 with 5 * a(n) < pi(n) where a(n) counts primes of the
+    form n^2 + s^2 for 1 <= s < n (refuting the lower-bound conjunct directly; the
+    three equalities at n = 2, 10, 12 hold). Combines an elementary Selberg sieve
+    upper bound along odd integers divisible by many primes p = 3 mod 4 with
+    Chebyshev's lower bound on pi(n).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11N32"]
+
+sources:
+  - title: "A Vanishing Lower Ratio for Primes of the Form n^2+s^2"
+    authors:
+      - "Sheikh Azizul Hakim"
+    id: "https://arxiv.org/abs/2611.36944"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Submitted 2026-11-27, proving that a(n)/pi(n) has limit inferior 0 (and hence
+      disproving a(n) >= pi(n)/5); not consulted. This submission independently proves
+      the negation of OeisA69004.conjecture2.variants.without_upper_bound via an
+      elementary Selberg sieve and Chebyshev's lower bound, first posted 2026-11-29 in
+      google-deepmind/formal-conjectures PR #8674; no priority is claimed.
+  - title: "OEIS A069004: Number of times n^2 + s^2 is prime for 0 < s < n"
+    id: "https://oeis.org/A069004"
+    type: "other"
+    location: "Comments / T. D. Noe, Feb 26 2007"
+    relationship: "background"
+    note: "Source of the conjecture formalized in FormalConjectures/OEIS/69004.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Disproves OeisA69004.conjecture2.variants.without_upper_bound from FormalConjectures/OEIS/69004.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+
+status:
+  scope: >-
+    Disproves OeisA69004.conjecture2.variants.without_upper_bound completely without
+    sorry, native_decide, or nonstandard axioms, matching the negated statement from
+    FormalConjectures/OEIS/69004.lean verbatim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Original Lean 4 disproof first posted and approved on formal-conjectures PR #8674 under Lean 4.33.1; repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "Negation of the open conjecture in FormalConjectures/OEIS/69004.lean; definition a and all four conjuncts match verbatim. The proof refutes the first (lower-bound) conjunct directly."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Definition and negated statement audited verbatim against FormalConjectures/OEIS/69004.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "OeisA69004"
+  statements:
+    - source: "FormalConjectures/OEIS/69004.lean::OeisA69004.conjecture2.variants.without_upper_bound"
+      lean: "OeisA69004.conjecture2.variants.without_upper_bound"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the upstream open conjecture (negated theorem type), refuting the lower-bound conjunct 5 * a n >= pi(n)."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
