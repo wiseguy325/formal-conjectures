@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A079727 Conjectures 1 and 2 Proofs"
+  description: >-
+    Formal Lean 4 proofs of Peter Bala's first and second conjectures on OEIS A079727:
+    for any prime p congruent to 3, 5, or 6 modulo 7 (OEIS A003625) and
+    a(n) = sum_{k=0}^n C(2k, k)^3, a(p(p - 1)) = p^2 mod p^3 and
+    a(p^2) = 8 + p^2 mod p^3. The proof combines an inert-prime supercongruence,
+    Clausen/Wronskian identities, and binomial congruences modulo p^3 (with p = 3
+    checked directly).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65"]
+
+sources:
+  - title: "Complete Resolution of Peter Bala's Supercongruence Conjectures for sum C(2k,k)^3 via Zero-Division Jacobi Quartic Endomorphisms"
+    authors: ["Sai Smaran S B"]
+    id: "https://hexagonmath.org/2612.00230v1"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Posted 2026-12-02 on Hexagon Math; not opened or consulted. This package
+      proves OeisA79727.conjecture1 and OeisA79727.conjecture2 independently via
+      Clausen/Wronskian and binomial congruences, first posted 2026-11-30 on
+      google-deepmind/formal-conjectures PR #8761; no priority is claimed.
+  - title: "OEIS A079727: a(n) = sum_{k=0..n} C(2k,k)^3"
+    id: "https://oeis.org/A079727"
+    type: "other"
+    location: "Formula / Conjectures (Peter Bala, July 2024)"
+    relationship: "background"
+    note: "Source of the conjecture statements formalized in FormalConjectures/OEIS/79727.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA79727.conjecture1 and OeisA79727.conjecture2 from FormalConjectures/OEIS/79727.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000044&version=1"
+    relationship: "other"
+    note: "Sibling conjecture3 in the same OEIS A079727 file, already linked on main."
+  - id: "https://hexagonmath.org/2612.00230v1"
+    relationship: "independent"
+    note: "Independent Lean 4 preprint by Sai Smaran S B (2026-12-02) covering Peter Bala's four OEIS A079727 conjectures; not opened or consulted."
+
+status:
+  scope: >-
+    Proves OeisA79727.conjecture1 and OeisA79727.conjecture2 completely without sorry,
+    native_decide, or nonstandard axioms, matching FormalConjectures/OEIS/79727.lean verbatim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Lean 4 proof first posted and approved on formal-conjectures PR #8761 (2026-11-30); repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "None known. Definitions OeisA3625.A and OeisA79727.a and theorem statements OeisA79727.conjecture1 and OeisA79727.conjecture2 match FormalConjectures/OEIS/3625.lean and FormalConjectures/OEIS/79727.lean verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definitions audited verbatim against FormalConjectures/OEIS/79727.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "OeisA79727"
+  statements:
+    - source: "FormalConjectures/OEIS/79727.lean::OeisA79727.conjecture1"
+      lean: "OeisA79727.conjecture1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+    - source: "FormalConjectures/OEIS/79727.lean::OeisA79727.conjecture2"
+      lean: "OeisA79727.conjecture2"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
