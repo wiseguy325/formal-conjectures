@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MathOverflow 506664: Infinitely Many Ternary Cantor-Square Inequalities Near the Unit Circle"
+  description: >-
+    Formal proof in Lean 4 answering MathOverflow question 506664 in the affirmative:
+    there are infinitely many triples (a, c, L) with L = 3^(-k) (k >= 5) and finite
+    base-3 expansions a in [18/27, 19/27], c in [20/27, 21/27] using only digits in {0, 2}
+    (starting with 0.200 and 0.202, respectively) such that
+    a^2 + (c + 2L/3)^2 < 1 < (a + L/3)^2 + (c + L)^2 and
+    (a + 2L/3)^2 + c^2 < 1 < (c + L/3)^2 + (a + L)^2.
+    Inside the level-17 Cantor square (A_0, C_0) = (86605274, 95795136), a kernel-checked
+    118-word exact integer covering certificate (word lengths 1 to 14) shows that the
+    rescaled residual d = 3^k (1 - a^2 - c^2) returns from [201/200, 364/200] back into
+    [201/200, 364/200] at a strictly larger level k + m, yielding an infinite sequence of
+    solutions with strictly decreasing L. Only the infinitude of the set of triples is
+    formalized; the proposer's motivating remark about uncountably many transcendental
+    Cantor-set points on the unit circle is not formalized.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "28A80"]
+
+sources:
+  - title: "Proof of infinitely many ternary rational solutions to the MathOverflow 506664 unit-circle inequalities"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original proof and Lean 4 formalization constructed for this submission.
+      A search on 2026-12-29 across MathOverflow, google-deepmind/formal-conjectures
+      pull requests and issues, Palomar Registry, arXiv, Zenodo, GitHub, and public
+      formal-proof trackers found no prior published proof or posted answer for
+      MathOverflow 506664; no broader priority claim is made, and the live MathOverflow
+      thread itself was not independently mirrored here.
+  - title: "Rational solutions to some inequalities"
+    id: "https://mathoverflow.net/questions/506664"
+    type: "web discussion"
+    contributors:
+      - name: "user109015"
+        role: "problem-proposer"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "MathOverflow question (January 2026) posing the problem formalized in FormalConjectures/Mathoverflow/506664.lean."
+  - title: "On the intersection of Cantor set with the unit circle and some sequences"
+    authors:
+      - "Kan Jiang"
+      - "Derong Kong"
+      - "Wenxia Li"
+      - "Zhiqiang Wang"
+    id: "https://arxiv.org/abs/2507.16510"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Related background preprint (July 2025, not consulted) studying intersections of
+      the unit circle with Cartesian products of self-similar Cantor sets K_lambda x K_lambda,
+      reporting non-trivial intersection for lambda in [0.330384, 1/2) and cardinality of
+      the continuum for lambda in [0.407493, 1/2).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves Mathoverflow506664.mathoverflow_506664 from FormalConjectures/Mathoverflow/506664.lean (commit d8846cee7bed206cd3fb2a96431a7dbe0c897c8c, added in PR #12304)."
+
+status:
+  scope: >-
+    Proves Mathoverflow506664.mathoverflow_506664 (solutions.Infinite) completely without
+    sorry, native_decide, or nonstandard axioms, matching the exact definitions and
+    theorem statement in FormalConjectures/Mathoverflow/506664.lean. Does not formalize
+    the separate motivating remark on uncountably many transcendental points of the
+    middle-third Cantor set on the unit circle.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted proof design, deterministic exact-rational interval-covering search in Python, and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "The 118-word covering certificate was found with a deterministic interval-covering script and is verified inside Lean solely by pure natural-number kernel reduction (rfl, no native_decide) under Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)."
+
+fidelity:
+  divergences: >-
+    None known. The definitions ternary and solutions and the theorem statement
+    mathoverflow_506664 match FormalConjectures/Mathoverflow/506664.lean verbatim
+    (only Formal Conjectures metadata attributes are stripped, and imports are
+    restricted to Mathlib). The motivating remark about uncountably many transcendental
+    Cantor-set points on the unit circle is outside the formal statement and is not proved.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited verbatim against FormalConjectures/Mathoverflow/506664.lean (commit d8846cee7bed206cd3fb2a96431a7dbe0c897c8c). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels. No independent external peer review has been performed."
+
+alignment:
+  namespace: "Mathoverflow506664"
+  statements:
+    - source: "FormalConjectures/Mathoverflow/506664.lean::Mathoverflow506664.mathoverflow_506664"
+      lean: "Mathoverflow506664.mathoverflow_506664"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
