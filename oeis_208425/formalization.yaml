@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A208425 Partial-Sum Supercongruences"
+  description: >-
+    Formal Lean 4 proof of both parts of Zhi-Wei Sun's conjecture (ii) in OEIS A208425
+    modulo p^2 for all primes p = 1 mod 3 and p = 2 mod 3. Applying the hockey-stick
+    identity reduces the partial sum to binomial sums over ZMod p, which are evaluated
+    via polynomial 3-isogeny identities (and directly for p = 2).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65"]
+
+sources:
+  - title: "Sun's A208425 Sum Congruence Holds for Primes p ≡ 2 Modulo 3: Sun's congruences for OEIS A208425: a prime-level proof and a two-level lift"
+    authors:
+      - "Yi Yu"
+    id: "https://zenodo.org/records/24805733"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Zenodo preprint published 2026-12-04 covering the p = 2 (mod 3) branch (conjecture_3)
+      and prime-power extensions; not consulted. This submission independently proves both
+      conjecture_2 (p = 1 mod 3, for which no prior published proof was found in a literature check)
+      and conjecture_3 (p = 2 mod 3) via an elementary polynomial 3-isogeny argument, first
+      posted 2026-11-29 in google-deepmind/formal-conjectures PR #8670; no priority is claimed.
+  - title: "OEIS A208425: Expansion of sum_{n>=0} ((3n)!/n!^3) x^{2n}/(1-x)^{3n+1}"
+    id: "https://oeis.org/A208425"
+    type: "other"
+    location: "Comments / Conjecture (ii), Nov 12 2016"
+    relationship: "background"
+    note: "Source of the two congruence statements formalized in FormalConjectures/OEIS/208425.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA208425.conjecture_2 and OeisA208425.conjecture_3 from FormalConjectures/OEIS/208425.lean (commit 2512c4587496855544953c73874432e58fa3ab6d)."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000046&version=1"
+    relationship: "other"
+    note: "Sibling conjecture_1 (p-adic integrality) in the same OEIS A208425 file, already linked on main."
+
+status:
+  scope: >-
+    Proves OeisA208425.conjecture_2 and OeisA208425.conjecture_3 completely without
+    sorry, native_decide, or nonstandard axioms, matching FormalConjectures/OEIS/208425.lean
+    verbatim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted mathematical proof development and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Original Lean 4 proof first posted and approved on formal-conjectures PR #8670 under Lean 4.33.1; repackaged and rebuilt cleanly for Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with zero warnings."
+
+fidelity:
+  divergences: "None known. The definition a and theorem statements conjecture_2 and conjecture_3 match FormalConjectures/OEIS/208425.lean verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definition audited verbatim against FormalConjectures/OEIS/208425.lean (commit 2512c4587496855544953c73874432e58fa3ab6d). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels."
+
+alignment:
+  namespace: "OeisA208425"
+  statements:
+    - source: "FormalConjectures/OEIS/208425.lean::OeisA208425.conjecture_2"
+      lean: "OeisA208425.conjecture_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+    - source: "FormalConjectures/OEIS/208425.lean::OeisA208425.conjecture_3"
+      lean: "OeisA208425.conjecture_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
