@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow515124.mathoverflow_515124",
+    "Mathoverflow515124.mathoverflow_515124.variants.first",
+    "Mathoverflow515124.mathoverflow_515124.variants.second",
+    "Mathoverflow515124.mathoverflow_515124.variants.third"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

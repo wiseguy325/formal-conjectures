@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MathOverflow 515124: Disproof of Three Alaoglu-Erdos Variants"
+  description: >-
+    Formal disproof in Lean 4 of all four open statements in
+    FormalConjectures/Mathoverflow/515124.lean (MathOverflow 515124). Using
+    explicit local prime-exponent swaps without expanding the full products,
+    proves that Phi 0 264047 (8 primes), Phi 1 880918 (11 primes), and
+    Phi 2 4614928 (11 primes) each fail to be highly abundant, since a strictly
+    smaller positive integer m has strictly larger sum of divisors.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N25"]
+
+sources:
+  - title: "Explicit prime-swap counterexamples for MathOverflow 515124"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original counterexamples and self-contained Lean 4 formalization
+      constructed for this submission. Each of the three constructions in
+      MathOverflow 515124 is refuted by adjusting the exponents of a small set
+      of primes (8 primes at n = 264047 for i = 0, 11 primes at n = 880918 for
+      i = 1, and 11 primes at n = 4614928 for i = 2) so that the resulting
+      integer m satisfies 0 < m < N and sigma(m) > sigma(N), using
+      multiplicativity of sigma and Taylor bounds on the exponential function
+      to certify all 30 exponents without expanding N. All counterexamples and
+      Lean 4 proof code were written from scratch on top of Lean 4 and Mathlib
+      v4.36.0 (Apache-2.0). A search on 2026-12-30 across MathOverflow,
+      google-deepmind/formal-conjectures pull requests and issues, Palomar
+      Registry, arXiv, Zenodo, GitHub, and public formal-proof trackers found
+      no prior published proof, disproof, or posted answer for MathOverflow
+      515124; no broader priority claim is made, and the live MathOverflow
+      thread itself was not independently mirrored here.
+  - title: "Are always these variations of the Alaoglu–Erdős exponent formula for colossally abundant numbers, highly abundant numbers?"
+    id: "https://mathoverflow.net/questions/515124"
+    type: "web discussion"
+    contributors:
+      - name: "José Damián Espinosa"
+        role: "problem-proposer"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "MathOverflow question 515124 posing the problem formalized in FormalConjectures/Mathoverflow/515124.lean (added in PR #12363)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Disproves mathoverflow_515124 and variants.first, variants.second, and variants.third from FormalConjectures/Mathoverflow/515124.lean (commit 122e7775c67834fbbc331ef27e3ce5ab35b4a45c, added in PR #12363)."
+
+status:
+  scope: >-
+    Proves the exact negations of all four statements in
+    FormalConjectures/Mathoverflow/515124.lean without sorry, native_decide, or
+    nonstandard axioms. The counterexamples are not claimed to be the smallest
+    values of n where each construction fails.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted counterexample search and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Self-contained Lean 4 proof using exact rational Taylor bounds and norm_num with no native_decide, targeting Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)."
+
+fidelity:
+  divergences: >-
+    Only a leading negation is prepended to each of the four open theorem
+    statements to answer them in the negative. The definitions arg, Phi, and
+    IsHighlyAbundant match FormalConjectures/Mathoverflow/515124.lean verbatim
+    in namespace Mathoverflow515124, with all dependencies taken directly from
+    Mathlib. Theorem docstrings note the negative answers, and Formal
+    Conjectures metadata attributes are stripped.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definitions audited verbatim against FormalConjectures/Mathoverflow/515124.lean (commit 122e7775c67834fbbc331ef27e3ce5ab35b4a45c). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels. No independent external peer review has been performed."
+
+alignment:
+  namespace: "Mathoverflow515124"
+  statements:
+    - source: "FormalConjectures/Mathoverflow/515124.lean::Mathoverflow515124.mathoverflow_515124"
+      lean: "Mathoverflow515124.mathoverflow_515124"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the combined statement via i = 0, n = 264047."
+    - source: "FormalConjectures/Mathoverflow/515124.lean::Mathoverflow515124.mathoverflow_515124.variants.first"
+      lean: "Mathoverflow515124.mathoverflow_515124.variants.first"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the first construction at n = 264047 via an 8-prime exponent swap."
+    - source: "FormalConjectures/Mathoverflow/515124.lean::Mathoverflow515124.mathoverflow_515124.variants.second"
+      lean: "Mathoverflow515124.mathoverflow_515124.variants.second"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the second construction at n = 880918 via an 11-prime exponent swap."
+    - source: "FormalConjectures/Mathoverflow/515124.lean::Mathoverflow515124.mathoverflow_515124.variants.third"
+      lean: "Mathoverflow515124.mathoverflow_515124.variants.third"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the third construction at n = 4614928 via an 11-prime exponent swap."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
