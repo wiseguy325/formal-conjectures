@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MathOverflow 352937: Counterexample to Triviality of G-Bundles With Isomorphic Slabs"
+  description: >-
+    Formal disproof in Lean 4 answering MathOverflow question 352937 in the negative,
+    as formalized in FormalConjectures/Mathoverflow/352937.lean. Already for the
+    trivial Lie group G = {1}, let q enumerate the rationals and remove the closed
+    discrete set {(q_n, n) : n in N} from R^2, with f(x, y) = x. Every open interval
+    I in R has a smooth diffeomorphism to R, a smooth back-and-forth construction
+    sends the image of I cap Q onto Q, and a locally finite family of pairwise
+    disjoint vertical bump-function diffeomorphisms aligns the puncture heights,
+    giving a smooth slab isomorphism from f^(-1)(I) to f^(-1)(R) over I -> R. Yet no
+    smooth flow Fl with f(Fl(t, x)) = f(x) + t exists, since the fiber over sqrt(2)
+    is connected while the fiber over 0 misses a single point (contradicting the
+    intermediate value theorem).
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.GT", "math.DG"]
+  msc2020: ["57R50", "58A05", "26E10"]
+
+sources:
+  - title: "Punctured-plane counterexample to MathOverflow 352937"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original counterexample and Lean 4 formalization constructed for this submission.
+      A search on 2026-12-29 across MathOverflow, google-deepmind/formal-conjectures
+      pull requests and issues, Palomar Registry, arXiv, Zenodo, GitHub, and public
+      formal-proof trackers found no prior published proof, disproof, or posted answer
+      for MathOverflow 352937; no broader priority claim is made, and the live
+      MathOverflow thread itself was not independently mirrored here.
+  - title: "MathOverflow question 352937"
+    id: "https://mathoverflow.net/questions/352937"
+    type: "web discussion"
+    contributors:
+      - name: "Bedovlat"
+        role: "problem-proposer"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "MathOverflow question posing the problem formalized in FormalConjectures/Mathoverflow/352937.lean (added in PR #9712)."
+  - title: "Analytic transformations of everywhere dense point sets"
+    authors:
+      - "Philip Franklin"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical background (Trans. Amer. Math. Soc. 27 (1925), no. 1, 91-100; not
+      consulted) showing that any two countable dense subsets of an open interval are
+      related by a real-analytic bijection. Here a self-contained smooth (C^infty)
+      back-and-forth version is proved directly using compactly supported bump functions.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Disproves Mathoverflow352937.exists_equivariant_flow from FormalConjectures/Mathoverflow/352937.lean (commit 6c60b83ad70fb3ea33b780d8b3d765836aec8910, added in PR #9712)."
+
+status:
+  scope: >-
+    Proves the exact negation of Mathoverflow352937.exists_equivariant_flow without
+    sorry, native_decide, or nonstandard axioms, matching IsOpenInterval, SlabIso,
+    and the upstream statement in FormalConjectures/Mathoverflow/352937.lean verbatim.
+    The counterexample uses the trivial Lie group G = {1} and a non-proper smooth
+    surjective submersion f : M -> R whose fibers over Q and R \ Q are not
+    homeomorphic; variants assuming f is proper or all fibers are isomorphic are not
+    addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted proof design and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Self-contained Lean 4 proof with no external certificates or native_decide, targeting Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)."
+
+fidelity:
+  divergences: >-
+    Exact negation of the open yes-or-no question in
+    FormalConjectures/Mathoverflow/352937.lean (only a leading negation is prepended,
+    Formal Conjectures metadata attributes are stripped, and imports are restricted
+    to Mathlib). The definitions IsOpenInterval and SlabIso match verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited verbatim against FormalConjectures/Mathoverflow/352937.lean (commit 6c60b83ad70fb3ea33b780d8b3d765836aec8910). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels. No independent external peer review has been performed."
+
+alignment:
+  namespace: "Mathoverflow352937"
+  statements:
+    - source: "FormalConjectures/Mathoverflow/352937.lean::Mathoverflow352937.exists_equivariant_flow"
+      lean: "Mathoverflow352937.exists_equivariant_flow"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the upstream open question (exact negated theorem type) via a punctured-plane counterexample with the trivial Lie group."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
