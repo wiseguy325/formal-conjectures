@@ -21,10 +21,16 @@ classification:
   msc2020: ["11A63", "11J71"]
 
 sources:
-  - title: "Proof that the OEIS A331631 tripling-digits greedy block sequence is a permutation of the positive integers"
-    type: "original-proof"
-    relationship: "other"
-    note: "Original proof and Lean 4 formalization constructed for this submission; literature check on OEIS A331631 and arXiv found no prior published proof."
+  - title: "OEIS A331631: elementary proof of the permutation conjecture (manuscript)"
+    id: "https://github.com/google-deepmind/formal-conjectures/issues/7826"
+    type: "web discussion"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Open GitHub issue posted 2026-11-06 by GitHub user JENW1N reporting an elementary
+      proof manuscript for the OEIS A331631 permutation conjecture; not consulted. This
+      submission gives an independent, self-contained Lean 4 proof first posted
+      2026-11-29 in google-deepmind/formal-conjectures PR #8625; no priority is claimed.
   - title: "OEIS A331631: Start with least unused positive integer and triple until the seed's decimal digits reappear"
     id: "https://oeis.org/A331631"
     type: "other"
