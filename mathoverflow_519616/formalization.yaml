@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MathOverflow 519616: Zero Density of Predecessor Divisor Sums"
+  description: >-
+    Formal proof in Lean 4 resolving both questions of MathOverflow 519616, as
+    formalized in FormalConjectures/Mathoverflow/519616.lean. Let S be the set
+    of positive integers n such that n - 1 is a sum of distinct positive
+    divisors of n. Proves the explicit elementary bound
+    |S cap [0, N)| / N <= 125 / log(log N) whenever N >= 2 and
+    log(log N) >= 2000, establishing that S has asymptotic density zero and
+    therefore does not have positive lower asymptotic density.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B05", "11N37", "11A25"]
+
+sources:
+  - title: "Elementary zero-density proof for MathOverflow 519616"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original elementary proof and self-contained Lean 4 formalization
+      constructed for this submission, combining standard classical tools
+      (Chebyshev's primorial bound, elementary Mertens upper bounds, Rankin's
+      trick with a finite Euler product, and Turan's second-moment bound on the
+      number of distinct prime factors) with a modular subset-sum count. For
+      n = m * p in S with p prime, splitting a witnessing divisor subset by
+      divisibility by p yields a subset s of the divisors of m such that p
+      divides 1 + sum s. Setting y = exp(log N / log log N), at most
+      2 * log log N primes p > y divide each such 1 + sum s <= N^2, while
+      typical integers have at most (log N) / (2 log log N) divisors, leaving
+      at most 2^(tau(m)) <= sqrt(y) subsets per m. All Lean 4 proof code in
+      this package was written from scratch directly on top of Lean 4 and
+      Mathlib v4.36.0 (Apache-2.0); the three density definitions
+      Set.partialDensity, Set.lowerDensity, and Set.HasDensity are copied
+      verbatim from FormalConjecturesForMathlib/Data/Set/Density.lean
+      (Apache-2.0). A search on 2026-12-30 across MathOverflow,
+      google-deepmind/formal-conjectures pull requests and issues, Palomar
+      Registry, arXiv, Zenodo, GitHub, and public formal-proof trackers found
+      no prior published proof, disproof, or posted answer for MathOverflow
+      519616; no broader priority claim is made, and the live MathOverflow
+      thread itself was not independently mirrored here.
+  - title: "Does the set of n for which n-1 is a sum of distinct divisors of n has positive lower asymptotic density?"
+    id: "https://mathoverflow.net/questions/519616"
+    type: "web discussion"
+    contributors:
+      - name: "G. Melfi"
+        role: "problem-proposer"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "MathOverflow question 519616 posing the problem formalized in FormalConjectures/Mathoverflow/519616.lean (added in PR #12344)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Resolves Mathoverflow519616.mathoverflow_519616 (disproved) and Mathoverflow519616.mathoverflow_519616.variants.zero_density (proved) from FormalConjectures/Mathoverflow/519616.lean (commit 3c3f3e905fc8d42346a743a77457aef21c3e271b, added in PR #12344), copying Set.partialDensity, Set.lowerDensity, and Set.HasDensity verbatim from FormalConjecturesForMathlib/Data/Set/Density.lean."
+
+status:
+  scope: >-
+    Proves both the exact negation of Mathoverflow519616.mathoverflow_519616
+    and Mathoverflow519616.mathoverflow_519616.variants.zero_density without
+    sorry, native_decide, or nonstandard axioms. The proof yields the upper
+    bound 125 / log(log N) for log(log N) >= 2000; the sharp rate of decay of
+    |S cap [0, N)| / N is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted proof design and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Self-contained elementary Lean 4 proof with no external certificates or native_decide, targeting Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)."
+
+fidelity:
+  divergences: >-
+    For mathoverflow_519616, only a leading negation is prepended to answer the
+    open yes-or-no question in the negative; mathoverflow_519616.variants.zero_density
+    and the definition S match FormalConjectures/Mathoverflow/519616.lean
+    verbatim in namespace Mathoverflow519616. Because imports are restricted to
+    Mathlib, Set.partialDensity, Set.lowerDensity, and Set.HasDensity are
+    copied verbatim from FormalConjecturesForMathlib/Data/Set/Density.lean.
+    Theorem docstrings note the answers, and Formal Conjectures metadata
+    attributes are stripped.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statements and definitions audited verbatim against FormalConjectures/Mathoverflow/519616.lean and FormalConjecturesForMathlib/Data/Set/Density.lean (commit 3c3f3e905fc8d42346a743a77457aef21c3e271b). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels. No independent external peer review has been performed."
+
+alignment:
+  namespace: "Mathoverflow519616"
+  statements:
+    - source: "FormalConjectures/Mathoverflow/519616.lean::Mathoverflow519616.mathoverflow_519616"
+      lean: "Mathoverflow519616.mathoverflow_519616"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves 0 < S.lowerDensity (exact negated theorem type) since S has asymptotic density zero, so S.lowerDensity = 0."
+    - source: "FormalConjectures/Mathoverflow/519616.lean::Mathoverflow519616.mathoverflow_519616.variants.zero_density"
+      lean: "Mathoverflow519616.mathoverflow_519616.variants.zero_density"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves S.HasDensity 0 via the explicit bound |S cap [0, N)| / N <= 125 / log(log N) for N >= 2 and log(log N) >= 2000."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
