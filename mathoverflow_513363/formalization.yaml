@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MathOverflow 513363: Singularity of M_4007 in the Nim-Multiplication Table"
+  description: >-
+    Formal disproof in Lean 4 of Mathoverflow513363.mathoverflow_513363 from
+    FormalConjectures/Mathoverflow/513363.lean (MathOverflow 513363). Proves
+    that the 4007 by 4007 integer Conway nim-multiplication matrix M 4007 has
+    determinant zero, refuting the conjectured nonsingularity of M n for all
+    1162 <= n <= 65538.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11C20", "15A15", "91A46"]
+
+sources:
+  - title: "Explicit character-sum nullvector for M_4007 (MathOverflow 513363)"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original counterexample at n = 4007 and self-contained Lean 4
+      formalization constructed for this submission. Conway's Fermat 2-power
+      field description of nim-multiplication is classical and is re-proved
+      from scratch up to 65536; the original contribution is the counterexample
+      n = 4007 (found by a deterministic modular rank scan and lifted to an
+      exact integer nullvector), its compact 15-term additive-character formula
+      over the 16-element nimber field, and the complete Lean 4 proof that
+      (M 4007).det = 0 via character orthogonality and the adjugate matrix. All
+      Lean 4 proof code was written from scratch on top of Lean 4 and Mathlib
+      v4.36.0 (Apache-2.0); no code was copied from any other Lean library. A
+      search on 2026-12-30 across MathOverflow,
+      google-deepmind/formal-conjectures pull requests and issues, Palomar
+      Registry, arXiv, Zenodo, OEIS, GitHub, and public formal-proof trackers
+      found no prior published proof, disproof, or posted answer for
+      MathOverflow 513363; no broader priority claim is made, and the live
+      MathOverflow thread itself was not independently mirrored here.
+  - title: "When is Conway's nim-multiplication table singular"
+    id: "https://mathoverflow.net/questions/513363"
+    type: "web discussion"
+    contributors:
+      - name: "Philip Weiss"
+        role: "problem-proposer"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "MathOverflow question 513363 posing the problem formalized in FormalConjectures/Mathoverflow/513363.lean (added in PR #12354)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Disproves Mathoverflow513363.mathoverflow_513363 from FormalConjectures/Mathoverflow/513363.lean (commit 01df0ba2705bbf2c37825e9a8134a3fed1df4635, added in PR #12354)."
+
+status:
+  scope: >-
+    Proves the exact negation of Mathoverflow513363.mathoverflow_513363 without
+    sorry, native_decide, or nonstandard axioms, by showing (M 4007).det = 0
+    (refuting the first conjunct on 1162 <= n <= 65538). Does not prove that
+    4007 is the smallest singular index in that range, and does not address the
+    second or third conjuncts (65539 <= n <= 131068 and n = 131069).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted deterministic rank scan, nullvector simplification, and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Self-contained Lean 4 proof using Conway's Fermat 2-power tower, additive-character orthogonality over Fin 16, and small kernel-checked Fin 16 identities with no native_decide, targeting Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)."
+
+fidelity:
+  divergences: >-
+    Only a leading negation (with enclosing parentheses around the conjunction)
+    is prepended to the open theorem statement to record its disproof. The
+    definitions nimMul and M match FormalConjectures/Mathoverflow/513363.lean
+    verbatim in namespace Mathoverflow513363, with all dependencies taken
+    directly from Mathlib. The theorem docstring notes the disproof at n = 4007,
+    and Formal Conjectures metadata attributes are stripped.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited verbatim against FormalConjectures/Mathoverflow/513363.lean (commit 01df0ba2705bbf2c37825e9a8134a3fed1df4635). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels. No independent external peer review has been performed."
+
+alignment:
+  namespace: "Mathoverflow513363"
+  statements:
+    - source: "FormalConjectures/Mathoverflow/513363.lean::Mathoverflow513363.mathoverflow_513363"
+      lean: "Mathoverflow513363.mathoverflow_513363"
+      module: "Challenge"
+      status: "disproved"
+      note: "Disproves the conjunction by showing (M 4007).det = 0 via an explicit nonzero integer nullvector, refuting the first clause on 1162 <= n <= 65538."
+
+acknowledgements: "Lean 4, Mathlib, and the Google DeepMind Formal Conjectures repository."
