@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A335445: Proof of Howroyd's Rook Escape Conjecture"
+  description: >-
+    Formal proof in Lean 4 of rook_escape from FormalConjectures/OEIS/335445.lean,
+    establishing Andrew Howroyd's conjectured exact formulas for the maximum
+    number a(n) of rooks on an n x n board that can each reach an edge through
+    empty squares: a(3k) = 2k(3k + 1) for k >= 1, a(3k + 1) = 6k^2 + 6k + 1,
+    and a(3k + 2) = (2k + 1)(3k + 4) for all k >= 0. Combines explicit valid
+    layouts with a shortest-path-forest Euler bound and an exact integer 3 x 3
+    two-dimensional divergence calibration checked in the Lean kernel.
+  authors:
+    - "Chris Wiseman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Wiseman"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C69"]
+
+sources:
+  - title: "Euler-relaxation and 3 x 3 divergence-calibration proof of Howroyd's conjecture for OEIS A335445"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original proof of the matching lower bound on empty squares (optimality of
+      Howroyd's three formulas for all n >= 1) and self-contained Lean 4
+      formalization constructed for this submission. The lower bounds on a(n)
+      were stated by Andrew Howroyd on OEIS A335445 (November 29, 2026); the
+      three explicit horizontal-corridor layouts in Solution.lean were written
+      directly without consulting a335445.txt, and the original-proof claim
+      covers the optimality (upper bound on a(n)) and complete formalization.
+      For n = M + 2 (M >= 2), a shortest-exit-path forest on active interior
+      holes and injectivity of the mod-2 boundary of 2 x 2 hole squares onto
+      non-forest edges yield |holes| >= 2|H| - e + f4 + u. Scaling the local
+      excess w = 3(2|H| - e + f4 + u) - M^2 by 32 splits it into 3 x 3 window
+      costs bounded below by the discrete divergence of a 2 x 3 integer flux
+      table (entries in [-32, 32], found by linear programming and checked
+      directly by kernel reduction, with a diagonal-split flux for
+      M = 0 mod 3 and periodic mod-3 fluxes for M = 1, 2 mod 3). Telescoping
+      gives w >= M for M = 0 mod 3 and w >= 2M for M = 1, 2 mod 3. All Lean 4
+      code in this package was written from scratch directly on top of Lean 4
+      and Mathlib v4.36.0 (Apache-2.0); no code was copied or adapted from any
+      other Lean library. A search on 2026-12-30 across
+      google-deepmind/formal-conjectures pull requests and issues, Palomar
+      Registry, OEIS, arXiv, Zenodo, GitHub, and public formal-proof trackers
+      found no prior published proof or formalization of the conjectured
+      equalities (only the lower-bound conjecture and a connected-domination
+      reformulation, not consulted); no broader priority claim is made.
+  - title: "OEIS A335445"
+    id: "https://oeis.org/A335445"
+    authors:
+      - "Nicholas Tran"
+      - "Andrew Howroyd"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "OEIS entry (originally submitted by Nicholas Tran, July 2020) containing Andrew Howroyd's November 29, 2026 lower bounds and conjectured equalities, formalized in FormalConjectures/OEIS/335445.lean (added in PR #11786)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Proves OeisA335445.rook_escape from FormalConjectures/OEIS/335445.lean (commit 53841f2d323f80ce0df7791e2462271084acc89e, added in PR #11786)."
+
+status:
+  scope: >-
+    Proves rook_escape for all positive board sizes without extra hypotheses,
+    sorry, native_decide, or nonstandard axioms, matching Cell, onEdge,
+    adjacent, canExit, valid, layouts, mem_layouts, exists_layout, a, and
+    rook_escape in FormalConjectures/OEIS/335445.lean verbatim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "AI-assisted proof design, deterministic linear-programming search for the integer flux tables, and Lean 4 formalization verified by the Lean kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  notes: "Self-contained Lean 4 proof with no external certificates or native_decide (all integer flux tables are embedded and verified directly by kernel reduction), targeting Lean 4.36.0 and Mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)."
+
+fidelity:
+  divergences: >-
+    Formal Conjectures metadata attributes, the helper theorem
+    a_eq_of_min_holes, and the nine test theorems (a_0 through a_5,
+    corner_not_enough, trapped_rook, and escape_with_turn) are omitted, and
+    imports are restricted to Mathlib. The namespace OeisA335445, the
+    definitions Cell, onEdge, adjacent, canExit, valid, layouts, and a, the
+    supporting theorems mem_layouts and exists_layout, and the theorem statement
+    rook_escape match verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chris Wiseman"
+  notes: "Statement and definitions audited verbatim against FormalConjectures/OEIS/335445.lean (commit 53841f2d323f80ce0df7791e2462271084acc89e). Verified under Lean 4.36.0 with warnings as errors, standard axioms only (propext, Classical.choice, Quot.sound), and lake comparator with the bundled nanoda and con-ron kernels. No independent external peer review has been performed."
+
+alignment:
+  namespace: "OeisA335445"
+  statements:
+    - source: "FormalConjectures/OEIS/335445.lean::OeisA335445.rook_escape"
+      lean: "OeisA335445.rook_escape"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the upstream formal-conjectures statement."
+
+acknowledgements: "Lean 4, Mathlib, OEIS, and the Google DeepMind Formal Conjectures repository."
